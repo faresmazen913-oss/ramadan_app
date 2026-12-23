@@ -281,7 +281,7 @@ class _RecitersTabState extends State<RecitersTab> {
                 children: surahs.map((s) => ListTile(
                   leading: const Icon(Icons.play_arrow),
                   title: Text(s["t"]!),
-                  onTap: () => _play(r["srv"]!, s["n"]!, "${s["t"]} - ${r["name"]}"),
+                  onTap: () => _play(r["srv"]!, s["n"]!, '${s["t"]} - ${r['name"]}"),
                 )).toList(),
               );
             },
