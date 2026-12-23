@@ -183,10 +183,7 @@ class PrayerImportanceScreen extends StatelessWidget {
       appBar: AppBar(title: const Text("أهمية الصلاة")),
       body: const Padding(
         padding: EdgeInsets.all(16),
-        child: Text(
-          "• الصلاة هي عماد الدين وأول ما يُحاسب عليه العبد يوم القيامة.\n\n• هي الصلة المباشرة بينك وبين الله، فيها تطمئن القلوب وتُغفر الذنوب.\n\n• اجعل رمضان هذا العام نقطة بداية لعدم ترك أي صلاة في وقتها.",
-          style: TextStyle(fontSize: 18, height: 1.6),
-        ),
+        child: Text("• الصلاة عماد الدين وأول ما يحاسب عليه العبد يوم القيامة. اجعل رمضان بداية المحافظة عليها في وقتها.", style: TextStyle(fontSize: 18, height: 1.6)),
       ),
     );
   }
