@@ -18,7 +18,7 @@ class RafeeqWebApp extends StatefulWidget {
 
 class _RafeeqWebAppState extends State<RafeeqWebApp> {
   late final WebViewController _controller;
-  final String liveUrl = 'https://github.io';
+  final String liveUrl = 'https://faresmazen913-oss.github.io/ramadan_app/';
 
   @override
   void initState() {
