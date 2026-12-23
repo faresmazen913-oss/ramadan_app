@@ -51,8 +51,13 @@ function toggleAdhanSound() {
   if (btn) btn.innerText = adhanEnabled ? "🔔 الأذان التلقائي: مفعّل" : "🔕 الأذان التلقائي: متوقف";
 }
 function testAdhan() {
-  if (!adhanAudio.paused) { adhanAudio.pause(); adhanAudio.currentTime = 0; return; }
-  adhanAudio.play().catch(() => alert("اضغط على الشاشة أولاً لتفعيل الصوت"));
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance("الله أكبر، الله أكبر، حان الآن موعد الأذان");
+    u.lang = "ar-SA"; u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  }
+  try { adhanAudio.src = "https://download.tvquran." + "com/download/Adhan/Azan_Makkah.mp3"; adhanAudio.play().catch(()=>{}); } catch(_){}
 }
 function renderAdhanBox(locName, hijriDate) {
   let box = document.getElementById("smart-adhan-box");
