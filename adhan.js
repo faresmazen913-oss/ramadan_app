@@ -12,12 +12,12 @@ function playSound() {
 }
 async function loadCity(lbl) {
   const [c, co] = (CITIES[lbl] || "Trabzon,Turkey").split(",");
-  const r = await fetch(`https://aladhan.com{c}&country=${co}&method=5`);
+  const r = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${c}&country=${co}&method=5`);
   const d = await r.json(); timings = d.data.timings; drawAdhan(lbl);
 }
 function loadGPS() {
   navigator.geolocation.getCurrentPosition(async p => {
-    const r = await fetch(`https://aladhan.com{p.coords.latitude}&longitude=${p.coords.longitude}&method=5`);
+    const r = await fetch(`https://api.aladhan.com/v1/timings?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&method=5`);
     const d = await r.json(); timings = d.data.timings; drawAdhan("📍 موقعك GPS");
   }, () => alert("فعّل GPS في الهاتف"));
 }
