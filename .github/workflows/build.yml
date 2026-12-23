@@ -15,9 +15,18 @@ jobs:
       - run: flutter create . --platforms android
       - run: |
           python3 - << "PY"
-          p = "android/app/src/main/AndroidManifest.xml"
-          s = open(p).read()
-          open(p, "w").write(s.replace("<application", "<uses-permission android:name=\"android.permission.INTERNET\"/>\n    <application", 1))
+          import os, re
+          m = "android/app/src/main/AndroidManifest.xml"
+          s = open(m).read()
+          s = s.replace("<application", "<uses-permission android:name=\"android.permission.INTERNET\"/>\n    <application android:usesCleartextTraffic=\"true\"", 1)
+          open(m, "w").write(s)
+
+          for g in ["android/app/build.gradle", "android/app/build.gradle.kts"]:
+              if os.path.exists(g):
+                  gs = open(g).read()
+                  gs = re.sub(r"minSdkVersion\s*=?\s*\w+", "minSdkVersion = 21", gs)
+                  gs = re.sub(r"minSdk\s*=?\s*\w+", "minSdk = 21", gs)
+                  open(g, "w").write(gs)
           PY
       - run: flutter pub get
       - run: flutter build apk --release --split-per-abi
