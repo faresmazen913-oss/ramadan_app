@@ -1,15 +1,17 @@
 name: ramadan_app
-description: تطبيق رمضاني للسنن ومواقيد الصلاة
-publish_to: "none"
-version: 1.0.0+1
+description: تطبيق رفيق رمضان المتكامل
+publish_to: 'none'
+version: 2.0.0+2
 
 environment:
-  sdk: ">=3.0.0 <4.0.0"
+  sdk: '>=3.0.0 <4.0.0'
 
 dependencies:
   flutter:
     sdk: flutter
   shared_preferences: any
+  http: any
+  audioplayers: any
 
 flutter:
   uses-material-design: true
