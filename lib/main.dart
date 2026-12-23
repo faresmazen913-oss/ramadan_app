@@ -416,7 +416,7 @@ class StoriesScreen extends StatelessWidget {
       appBar: AppBar(title: const Text("قصص الأنبياء والسيرة")),
       body: ListView.builder(
         itemCount: stories.length,
-        itemBuilder: (ctx, i) => Card(margin: const EdgeInsets.all(10), child: ListTile(title: Text(stories[i]["t"]!, style: const TextStyle(fontWeight: FontWeight.bold)), subtitle: Text(stories[i]["b"]!))),
+        itemBuilder: (ctx, i) { return Card(margin: const EdgeInsets.all(10), child: ListTile(title: Text(stories[i]["t"]!, style: const TextStyle(fontWeight: FontWeight.bold)), subtitle: Text(stories[i]["b"]!)); },
       ),
     );
   }
