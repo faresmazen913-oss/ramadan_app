@@ -11,7 +11,8 @@ class RamadanApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: "رفيق رمضان",
       theme: ThemeData(
-        primarySwatch: Colors.teal,
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF00695C)),
+        useMaterial3: true,
         scaffoldBackgroundColor: const Color(0xFFF4F7F6),
         appBarTheme: const AppBarTheme(backgroundColor: Color(0xFF00695C), foregroundColor: Colors.white, centerTitle: true),
       ),
@@ -50,10 +51,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     const Divider(),
                     ...prayerTimes.keys.map((p) => CheckboxListTile(
                       title: Text(p, style: const TextStyle(fontWeight: FontWeight.bold)),
-                      subtitle: Text(prayerTimes[p]!),
+                      subtitle: Text(prayerTimes[p] ?? ""),
                       value: prayersDone[p],
                       activeColor: const Color(0xFF00695C),
-                      onChanged: (v) => setState(() => prayersDone[p] = v!),
+                      onChanged: (v) => setState(() => prayersDone[p] = v ?? false),
                     )),
                   ],
                 ),
@@ -75,7 +76,7 @@ class _HomeScreenState extends State<HomeScreen> {
       margin: const EdgeInsets.only(bottom: 12),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: ListTile(
-        leading: CircleAvatar(backgroundColor: c.withOpacity(0.15), child: Icon(i, color: c)),
+        leading: CircleAvatar(backgroundColor: c.withAlpha(38), child: Icon(i, color: c)),
         title: Text(t, style: const TextStyle(fontWeight: FontWeight.bold)),
         subtitle: Text(s),
         trailing: const Icon(Icons.arrow_forward_ios, size: 16),
@@ -101,7 +102,7 @@ class _SunnahScreenState extends State<SunnahScreen> {
       {"t": "صلاة ركعتين بعد الوضوء", "d": "من توضأ فأحسن الوضوء ثم صلى ركعتين لا يحدث فيهما نفسه غُفر له ما تقدم من ذنبه."},
       {"t": "نفض الفراش قبل النوم", "d": "إذا أوى أحدكم إلى فراشه فلينفض فراشه بداخلة إزاره فإنه لا يدري ما خلفه عليه."},
     ];
-    return i < s.length ? s[i] : {"t": "سنة اليوم \${i + 1}: الإكثار من الاستغفار", "d": "كان النبي ﷺ يستغفر الله ويتوب إليه في اليوم أكثر من سبعين مرة."};
+    return i < s.length ? s[i] : {"t": "سنة اليوم ${i + 1}: الإكثار من الاستغفار", "d": "كان النبي ﷺ يستغفر الله ويتوب إليه في اليوم أكثر من سبعين مرة."};
   });
 
   @override
@@ -126,18 +127,20 @@ class _SunnahScreenState extends State<SunnahScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("السنن المهجورة (مفتوح \$unlockedDays من 30)")),
+      appBar: AppBar(title: Text("السنن المهجورة (مفتوح $unlockedDays من 30)")),
       body: ListView.builder(
         padding: const EdgeInsets.all(12),
         itemCount: 30,
         itemBuilder: (ctx, i) {
           bool ok = i < unlockedDays;
+          final titleText = sunnahList[i]["t"] ?? "";
+          final descText = sunnahList[i]["d"] ?? "";
           return Card(
             color: ok ? Colors.white : Colors.grey.shade300,
             child: ListTile(
               leading: Icon(ok ? Icons.lock_open : Icons.lock, color: ok ? Colors.green : Colors.grey),
-              title: Text(ok ? "اليوم \${i + 1}: \${sunnahList[i]["t"]}" : "سنة اليوم \${i + 1} (مغلقة)", style: TextStyle(fontWeight: FontWeight.bold, color: ok ? Colors.black : Colors.grey.shade700)),
-              subtitle: Text(ok ? sunnahList[i]["d"]! : "تُفتح تلقائياً عند حلول هذا اليوم"),
+              title: Text(ok ? "اليوم ${i + 1}: $titleText" : "سنة اليوم ${i + 1} (مغلقة)", style: TextStyle(fontWeight: FontWeight.bold, color: ok ? Colors.black : Colors.grey.shade700)),
+              subtitle: Text(ok ? descText : "تُفتح تلقائياً عند حلول هذا اليوم"),
             ),
           );
         },
@@ -158,14 +161,14 @@ class _QuranPlanScreenState extends State<QuranPlanScreen> {
   Widget build(BuildContext context) {
     int c = done.where((e) => e).length;
     return Scaffold(
-      appBar: AppBar(title: Text("خاتمة القرآن (\$c / 30 جزء)")),
+      appBar: AppBar(title: Text("خاتمة القرآن ($c / 30 جزء)")),
       body: ListView.builder(
         itemCount: 30,
         itemBuilder: (ctx, i) => CheckboxListTile(
-          title: Text("اليوم \${i + 1} - الجزء \${i + 1}"),
+          title: Text("اليوم ${i + 1} - الجزء ${i + 1}"),
           subtitle: const Text("اقرأ 4 صفحات بعد كل صلاة مفروضة"),
           value: done[i],
-          onChanged: (v) => setState(() => done[i] = v!),
+          onChanged: (v) => setState(() => done[i] = v ?? false),
         ),
       ),
     );
@@ -181,8 +184,12 @@ class PrayerImportanceScreen extends StatelessWidget {
       body: const Padding(
         padding: EdgeInsets.all(16),
         child: Text(
-          "• الصلاة هي عماد الدين وأول ما يُحاسب عليه العبد يوم القيامة.\n\n"
-          "• هي الصلة المباشرة بينك وبين الله، فيها تطمئن القلوب وتُغفر الذنوب.\n\n"
+          "• الصلاة هي عماد الدين وأول ما يُحاسب عليه العبد يوم القيامة.
+
+"
+          "• هي الصلة المباشرة بينك وبين الله، فيها تطمئن القلوب وتُغفر الذنوب.
+
+"
           "• اجعل رمضان هذا العام نقطة بداية لعدم ترك أي صلاة في وقتها.",
           style: TextStyle(fontSize: 18, height: 1.6),
         ),
@@ -205,20 +212,24 @@ class StoriesScreen extends StatelessWidget {
       body: ListView.builder(
         padding: const EdgeInsets.all(12),
         itemCount: stories.length,
-        itemBuilder: (ctx, i) => Card(
-          margin: const EdgeInsets.only(bottom: 12),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(stories[i]["t"]!, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF00695C))),
-                const SizedBox(height: 8),
-                Text(stories[i]["b"]!, style: const TextStyle(fontSize: 16, height: 1.5)),
-              ],
+        itemBuilder: (ctx, i) {
+          final stTitle = stories[i]["t"] ?? "";
+          final stBody = stories[i]["b"] ?? "";
+          return Card(
+            margin: const EdgeInsets.only(bottom: 12),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(stTitle, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF00695C))),
+                  const SizedBox(height: 8),
+                  Text(stBody, style: const TextStyle(fontSize: 16, height: 1.5)),
+                ],
+              ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }
