@@ -310,7 +310,7 @@ function showLib(type, btn) {
       </div>
     `).join("");
   } else if (type === "stories") {
-    box.innerHTML = STORIES_DATA.map(s => `<div class="card"><b>📜 ${s.t}</b><small>${s.b}</small></div>`).join("");
+    renderProphetsUI(box);
   } else if (type === "prayer_imp") {
     box.innerHTML = `
       <div class="card"><b>❤️ عماد الدين</b><small>الصلاة هي الركن الثاني من أركان الإسلام وأول ما يُحاسب عليه العبد يوم القيامة، فإن صلحت صلح سائر عمله.</small></div>
