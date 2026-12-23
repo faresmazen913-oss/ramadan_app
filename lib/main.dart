@@ -179,7 +179,7 @@ class _QuranTabState extends State<QuranTab> {
 
   Future<void> _load() async {
     try {
-      final res = await http.get(Uri.parse('https://alquran.cloud'));
+      final res = await http.get(Uri.parse('https://api.alquran.cloud/v1/surah'));
       if (res.statusCode == 200) {
         setState(() {
           surahs = jsonDecode(res.body)['data'];
@@ -253,7 +253,7 @@ class _SurahReadScreenState extends State<SurahReadScreen> {
   Future<void> _load() async {
     try {
       final res = await http.get(
-        Uri.parse('https://alquran.cloud{widget.number}'),
+        Uri.parse('https://api.alquran.cloud/v1/surah/${widget.number}'),
       );
       if (res.statusCode == 200) {
         final list = jsonDecode(res.body)['data']['ayahs'] as List;
@@ -297,10 +297,10 @@ class _RecitersTabState extends State<RecitersTab> {
   bool playing = false;
 
   final List<Map<String, String>> reciters = [
-    {'name': 'الشيخ محمد اللحيدان', 'srv': 'https://mp3quran.net'},
-    {'name': 'الشيخ ياسر الدوسري', 'srv': 'https://mp3quran.net'},
-    {'name': 'الشيخ ماهر المعيقلي', 'srv': 'https://mp3quran.net'},
-    {'name': 'الشيخ مشاري العفاسي', 'srv': 'https://mp3quran.net'},
+    {'name': 'الشيخ محمد اللحيدان', 'srv': 'https://server8.mp3quran.net/lhdan'},
+    {'name': 'الشيخ ياسر الدوسري', 'srv': 'https://server11.mp3quran.net/yasser'},
+    {'name': 'الشيخ ماهر المعيقلي', 'srv': 'https://server12.mp3quran.net/maher'},
+    {'name': 'الشيخ مشاري العفاسي', 'srv': 'https://server8.mp3quran.net/afs'},
   ];
 
   final List<Map<String, String>> surahs = [
