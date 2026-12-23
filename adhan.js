@@ -1,6 +1,7 @@
 const CITIES = { "تركيا - طرابزون": "Trabzon,Turkey", "مصر - طنطا": "Tanta,Egypt", "مصر - القاهرة": "Cairo,Egypt", "السعودية - مكة": "Makkah,Saudi Arabia", "الإمارات - دبي": "Dubai,UAE" };
 let timings = null, lastP = "";
 let azanPlayer = new Audio("https://archive." + "org/download/AdhanMakkah/Adhan%20Makkah.mp3");
+let azanPlayer = new Audio("https://archive." + "org/download/AdhanMakkah/Adhan%20Makkah.mp3");
 function playSound() {
   if (!azanPlayer.paused) { azanPlayer.pause(); azanPlayer.currentTime = 0; return; }
   azanPlayer.play().catch(() => alert("تأكد من الاتصال بالإنترنت لتشغيل أذان مكة"));
