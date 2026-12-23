@@ -57,7 +57,7 @@ function testAdhan() {
 function renderAdhanBox(locName, hijriDate) {
   let box = document.getElementById("smart-adhan-box");
   if (!box) {
-    const target = document.getElementById("prayer-times") || document.querySelector("main") || document.body;
+    const target = document.getElementById("prayer-times") || document.getElementById("prayers-content") || document.querySelector("#prayers") || document.body;
     box = document.createElement("div"); box.id = "smart-adhan-box";
     target.prepend(box);
   }
