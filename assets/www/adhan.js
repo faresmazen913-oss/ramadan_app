@@ -1,14 +1,9 @@
 const CITIES = { "تركيا - طرابزون": "Trabzon,Turkey", "مصر - طنطا": "Tanta,Egypt", "مصر - القاهرة": "Cairo,Egypt", "السعودية - مكة": "Makkah,Saudi Arabia", "الإمارات - دبي": "Dubai,UAE" };
 let timings = null, lastP = "";
+let azanPlayer = new Audio("https://archive." + "org/download/AdhanMakkah/Adhan%20Makkah.mp3");
 function playSound() {
-  const ctx = new (window.AudioContext || window.webkitAudioContext)();
-  [329, 392, 440, 392, 440, 493, 440, 392, 329].forEach((f, i) => {
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.frequency.value = f; g.gain.setValueAtTime(0.4, ctx.currentTime + i * 0.4);
-    g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + (i + 1) * 0.4);
-    o.connect(g); g.connect(ctx.destination);
-    o.start(ctx.currentTime + i * 0.4); o.stop(ctx.currentTime + (i + 1) * 0.4);
-  });
+  if (!azanPlayer.paused) { azanPlayer.pause(); azanPlayer.currentTime = 0; return; }
+  azanPlayer.play().catch(() => alert("تأكد من الاتصال بالإنترنت لتشغيل أذان مكة"));
 }
 function drawAdhan(loc) {
   let b = document.getElementById("smart-adhan-box") || document.createElement("div");
