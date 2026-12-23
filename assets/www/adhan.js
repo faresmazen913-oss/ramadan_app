@@ -50,15 +50,25 @@ function toggleAdhanSound() {
   const btn = document.getElementById("adhan-toggle-btn");
   if (btn) btn.innerText = adhanEnabled ? "🔔 الأذان التلقائي: مفعّل" : "🔕 الأذان التلقائي: متوقف";
 }
-function testAdhan() {
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance("الله أكبر، الله أكبر، حان الآن موعد الأذان");
-    u.lang = "ar-SA"; u.rate = 0.85;
-    window.speechSynthesis.speak(u);
-  }
-  try { adhanAudio.src = "https://download.tvquran." + "com/download/Adhan/Azan_Makkah.mp3"; adhanAudio.play().catch(()=>{}); } catch(_){}
+function playAdhanMelody() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const notes = [329.63, 392.00, 440.00, 392.00, 440.00, 493.88, 440.00, 392.00, 329.63];
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.3, ctx.currentTime + i * 0.45);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (i + 1) * 0.45);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + i * 0.45);
+      osc.stop(ctx.currentTime + (i + 1) * 0.45);
+    });
+  } catch (e) { alert("خطأ صوت: " + e); }
 }
+function testAdhan() { playAdhanMelody(); }
+
 function renderAdhanBox(locName, hijriDate) {
   let box = document.getElementById("smart-adhan-box");
   if (!box) {
@@ -96,7 +106,7 @@ setInterval(() => {
   ["Fajr","Dhuhr","Asr","Maghrib","Isha"].forEach(p => {
     if (todayTimings[p] && todayTimings[p].startsWith(hhmm) && lastPlayedPrayer !== p + hhmm) {
       lastPlayedPrayer = p + hhmm;
-      adhanAudio.play().catch(()=>{});
+      playAdhanMelody();
     }
   });
 }, 15000);
