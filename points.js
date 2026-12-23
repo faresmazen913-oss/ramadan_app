@@ -1,3 +1,17 @@
+
+function shareAppWhatsApp() {
+  const name = getUserName() || "رفيقك";
+  const pts = getPts();
+  const appLink = "https://github.io";
+  const msg = `🌙 *تطبيق رفيق المسلم*\n\nأنا *${name}* وجمعت حتى الآن *${pts} نقطة* في التسبيح والأذكار وقراءة القرآن! 📿✨\n\nحمل التطبيق الآن ونافسني في لوحة المتصدرين واجعلها صدقة جارية لنا:\n${appLink}`;
+  if (!localStorage.getItem("shared_bonus")) {
+    localStorage.setItem("shared_bonus", "1");
+    changePts(50);
+    alert("🎉 تم إضافة +50 نقطة مكافأة نشر الخير!");
+  }
+  window.open("https://wa.me" + encodeURIComponent(msg), "_blank");
+}
+
 function getUserName() { return localStorage.getItem("user_name") || ""; }
 function getUserAvatar() { return localStorage.getItem("user_avatar") || ""; }
 
