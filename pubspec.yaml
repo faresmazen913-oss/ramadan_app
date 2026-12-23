@@ -1,7 +1,7 @@
 name: ramadan_app
-description: تطبيق رفيق رمضان المتكامل
+description: تطبيق رفيق المسلم
 publish_to: 'none'
-version: 2.0.0+2
+version: 3.0.0+3
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -9,9 +9,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  shared_preferences: any
-  http: any
-  audioplayers: any
+  webview_flutter: ^4.4.2
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/www/
