@@ -1,0 +1,31 @@
+:root {
+  --bg: #042422 !important;
+  --card: #083532 !important;
+  --text: #f5f7f6 !important;
+  --border: rgba(255, 213, 79, 0.28) !important;
+  --accent: #ffd54f !important;
+}
+body.light-mode {
+  --bg: #fdfbf7 !important;
+  --card: #ffffff !important;
+  --text: #063734 !important;
+  --border: rgba(0, 105, 92, 0.25) !important;
+}
+body {
+  background: radial-gradient(circle at top, #073b37 0%, var(--bg) 70%) !important;
+  color: var(--text) !important;
+}
+header {
+  background: linear-gradient(135deg, #031e1c, #08423e) !important;
+  border-bottom: 2px solid #ffd54f !important;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.35) !important;
+}
+.card {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.18) !important;
+}
+nav {
+  background: #031e1c !important;
+  border-top: 1.5px solid rgba(255, 213, 79, 0.35) !important;
+}

@@ -28,7 +28,8 @@ nav button{flex:0 0 auto;min-width:62px;background:none;border:none;color:var(--
 nav button.active{color:#00897b;background:rgba(0,137,123,.12);border-radius:12px}
 nav button span{font-size:18px}
 .tasbih-circle{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#00796b,#00382e);border:3px solid var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;margin:20px auto;font-size:42px;font-weight:800;cursor:pointer;user-select:none}
-</style></head><body>
+</style><link rel="stylesheet" href="royal_theme.css">
+</head><body>
 <header><div style="display:flex;align-items:center;gap:10px;"><button id="back-btn" onclick="go('home',document.querySelector('nav button'))" style="display:none;background:rgba(255,255,255,.2);border:1px solid #d4af37;color:#fff;padding:5px 12px;border-radius:15px;cursor:pointer;font-weight:700;font-size:13px;">➡️ رجوع</button><span>رفيق المسلم 🌙</span></div><button class="theme-btn" onclick="toggleTheme()">🌓 المظهر</button></header>
 <div id="home" class="page active">
   <div class="next-prayer" onclick="go('prayers')" style="cursor:pointer;"><div><small style="color:#ffd54f;font-weight:700;">الصلاة القادمة (طنطا)</small><div id="np-name" style="font-size:20px;font-weight:800;margin-top:2px;">جاري الحساب...</div></div><div id="np-time" style="font-size:22px;font-weight:800;color:#ffd54f;">--:--</div></div>
