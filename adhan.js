@@ -1,5 +1,5 @@
 let timings = null, lastP = "", azanPlaying = false;
-const azanAudio = new Audio("https://archive." + "org/download/AdhanMakkah/Adhan%20Makkah.mp3");
+const azanAudio = new Audio("https://www.mp3quran.net/api/azan/makkah.mp3");
 
 function fmt12(t) {
   const [hStr, mStr] = t.split(" ")[0].split(":");
@@ -11,7 +11,7 @@ function fmt12(t) {
 
 function toggleAzanTest() {
   if (azanPlaying) { azanAudio.pause(); azanAudio.currentTime = 0; azanPlaying = false; }
-  else { azanAudio.play().then(() => { azanPlaying = true; }).catch(() => {}); }
+  else { azanAudio.load(); azanAudio.play().then(() => { azanPlaying = true; }).catch(e => { const a = new Audio("https://download.tvquran." + "com/download/Adhan/Azan_Makkah.mp3"); a.play(); }); }
 }
 
 function sendToPhoneAlarm(t) {
