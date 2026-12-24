@@ -134,3 +134,11 @@ setInterval(() => {
 
 window.addEventListener("DOMContentLoaded", () => loadCity(localStorage.getItem("saved_city_lbl") || "مصر - طنطا"));
 if (document.readyState !== "loading") loadCity(localStorage.getItem("saved_city_lbl") || "مصر - طنطا");
+
+setInterval(() => {
+  const b = document.getElementById("smart-adhan-box");
+  if (!b) return;
+  const homeSec = document.getElementById("home") || document.querySelector(".tab-page");
+  const isHomeVisible = !homeSec || homeSec.style.display !== "none";
+  b.style.display = isHomeVisible ? "block" : "none";
+}, 300);
