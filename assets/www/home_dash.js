@@ -65,14 +65,27 @@ function renderHomeDashboard() {
 
   const lanternSVG = `<svg class="ramadan-lantern" width="34" height="58" viewBox="0 0 40 70"><line x1="20" y1="0" x2="20" y2="14" stroke="#ffd54f" stroke-width="2"/><polygon points="12,14 28,14 34,26 6,26" fill="#ffb300"/><rect x="8" y="26" width="24" height="26" rx="4" fill="#ffd54f" fill-opacity="0.85" stroke="#ff8f00" stroke-width="2"/><circle cx="20" cy="39" r="5" fill="#fff8e1"/><polygon points="6,52 34,52 26,62 14,62" fill="#ffb300"/></svg>`;
 
-  const fanoosCharSVG = `<svg width="78" height="90" viewBox="0 0 90 100">
-    <circle cx="48" cy="48" r="26" fill="#ffd54f" stroke="#e65100" stroke-width="3"/>
-    <path d="M26 36 Q48 12 70 36" fill="#00695c" stroke="#ffd54f" stroke-width="2"/>
-    <circle cx="38" cy="46" r="4" fill="#1b1b1b"/><circle cx="54" cy="46" r="4" fill="#1b1b1b"/>
-    <circle cx="39" cy="45" r="1.5" fill="#fff"/><circle cx="55" cy="45" r="1.5" fill="#fff"/>
-    <path d="M38 58 Q46 66 56 58" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round"/>
-    <rect x="8" y="42" width="16" height="22" rx="4" fill="#ff8f00" stroke="#ffd54f" stroke-width="2"/>
-    <circle cx="16" cy="53" r="4" fill="#fff9c4"/>
+  const fanoosCharSVG = `<svg width="95" height="115" viewBox="0 0 110 130">
+    <!-- الطرطور الرمضاني -->
+    <polygon points="55,6 32,42 78,42" fill="#d32f2f" stroke="#ffd54f" stroke-width="2.5"/>
+    <circle cx="55" cy="6" r="5" fill="#ffd54f"/>
+    <rect x="30" y="38" width="50" height="7" rx="3" fill="#ffd54f"/>
+    <!-- الرأس -->
+    <ellipse cx="55" cy="68" rx="28" ry="26" fill="#ffcc80" stroke="#e65100" stroke-width="2.5"/>
+    <!-- العيون الكرتونية الكبيرة -->
+    <ellipse cx="45" cy="62" rx="7" ry="9" fill="#ffffff" stroke="#111" stroke-width="2"/>
+    <ellipse cx="63" cy="62" rx="7" ry="9" fill="#ffffff" stroke="#111" stroke-width="2"/>
+    <circle cx="43" cy="62" r="3.5" fill="#111"/><circle cx="61" cy="62" r="3.5" fill="#111"/>
+    <!-- الشنب المبروم المميز لفنانيسو -->
+    <path d="M32 76 Q44 70 55 77 Q66 70 78 76 Q66 84 55 79 Q44 84 32 76 Z" fill="#1a1a1a"/>
+    <!-- الابتسامة -->
+    <path d="M46 84 Q55 91 64 84" fill="none" stroke="#b71c1c" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- الفانوس المضيء في يده -->
+    <line x1="16" y1="68" x2="16" y2="80" stroke="#ffd54f" stroke-width="2.5"/>
+    <polygon points="8,80 24,80 28,90 4,90" fill="#ffb300"/>
+    <rect x="6" y="90" width="20" height="22" rx="3" fill="#ffd54f" stroke="#e65100" stroke-width="2"/>
+    <circle cx="16" cy="101" r="4.5" fill="#ffffff"/>
+    <polygon points="4,112 28,112 22,120 10,120" fill="#ffb300"/>
   </svg>`;
 
   const dash = document.createElement("div");
