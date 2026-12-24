@@ -207,3 +207,14 @@ function renderProphetsUI(box) {
     </div>`;
   }).join("") + `<div style="height:80px;"></div></div>`;
 }
+let activeProphetIdx = null;
+function speakStory(t) { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "ar-SA"; u.rate = 0.92; window.speechSynthesis.speak(u); }
+function stopStorySpeech() { window.speechSynthesis.cancel(); }
+function renderProphetsUI(box) {
+  if (!box) return; stopStorySpeech();
+  box.innerHTML = `<div style="padding:6px;"><div style="background:#004d40;color:#fff;padding:12px;border-radius:14px;margin-bottom:10px;text-align:center;"><b>📜 موسوعة قصص الأنبياء الكاملة</b></div>` + PROPHETS_DB.map((p, idx) => {
+    const open = activeProphetIdx === idx;
+    const sub = open ? `<div style="margin-top:8px;">` + p.stories.map((st, sIdx) => `<div style="background:rgba(0,0,0,0.08);padding:10px;border-radius:10px;margin-bottom:8px;"><b style="color:#00897b;">📖 ${st.title}</b><p style="line-height:1.8;margin:6px 0;">${st.text}</p><button onclick="event.stopPropagation();speakStory(PROPHETS_DB[${idx}].stories[${sIdx}].text)" style="padding:6px 12px;background:#00897b;color:#fff;border:none;border-radius:8px;font-weight:bold;">🔊 استماع</button> <button onclick="event.stopPropagation();stopStorySpeech()" style="padding:6px 10px;background:#d32f2f;color:#fff;border:none;border-radius:8px;">⏹</button></div>`).join("") + `</div>` : "";
+    return `<div onclick="activeProphetIdx=(activeProphetIdx===${idx}?null:${idx});renderProphetsUI(this.parentElement.parentElement)" class="card" style="cursor:pointer;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;"><b>${p.icon} ${p.name}</b><span style="background:#00897b;color:#fff;padding:2px 8px;border-radius:8px;font-size:12px;">${p.stories.length} قصة</span></div>${sub}</div>`;
+  }).join("") + `<div style="height:80px;"></div></div>`;
+}
