@@ -32,7 +32,7 @@ function drawAdhan(loc) {
       </select>
     </div>
     ${rows}
-    <button onclick="toggleAzanTest()" style="width:100%;margin-top:8px;padding:11px;background:#00897b;color:#fff;border:none;border-radius:12px;font-weight:bold;font-size:15px;">🔊 تشغيل / إيقاف أذان مكة</button>`;
+    <audio id="real-azan-player" controls src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9b/Adhan_Makkah.ogg/Adhan_Makkah.ogg.mp3" style="width:100%;margin-top:10px;border-radius:12px;"></audio>`;
 }
 
 async function loadCity(lbl) {
