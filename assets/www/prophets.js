@@ -71,7 +71,7 @@ PROPHETS_DB.find(x => x.name.includes("موسى")).stories.push(
 );
 
 let activeProphetIdx = null;
-function speakStory(t) { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "ar-SA"; u.rate = 0.92; window.speechSynthesis.speak(u); }
+function speakStory(t) { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "ar-EG"; const v = window.speechSynthesis.getVoices().find(x => x.lang.includes("EG")); if (v) u.voice = v; u.rate = 0.92; window.speechSynthesis.speak(u); }
 function stopStorySpeech() { window.speechSynthesis.cancel(); }
 function renderProphetsUI(box) {
   if (!box) return; stopStorySpeech();
