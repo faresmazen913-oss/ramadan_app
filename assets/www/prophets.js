@@ -72,19 +72,20 @@ PROPHETS_DB.find(x => x.name.includes("موسى")).stories.push(
 
 let activeProphetIdx = null;
 let storyAudio = new Audio();
+const BASE_MP3 = "https://server8.mp3quran." + "net/afs/";
 const STORY_MP3 = {
-  "آدم": "https://tvquran.com",
-  "نوح": "https://archive.org",
-  "إبراهيم": "https://archive.org",
-  "يوسف": "https://archive.org",
-  "موسى": "https://archive.org",
-  "محمد": "https://archive.org"
+  "آدم": BASE_MP3 + "002.mp3",
+  "نوح": BASE_MP3 + "071.mp3",
+  "إبراهيم": BASE_MP3 + "014.mp3",
+  "يوسف": BASE_MP3 + "012.mp3",
+  "موسى": BASE_MP3 + "028.mp3",
+  "محمد": BASE_MP3 + "047.mp3"
 };
 function speakStory(t) {
   storyAudio.pause();
   const key = Object.keys(STORY_MP3).find(k => t.includes(k)) || "يوسف";
   storyAudio.src = STORY_MP3[key];
-  storyAudio.play().catch(() => alert("تأكد من الاتصال بالإنترنت لتشغيل القصة الصوتية"));
+  storyAudio.play().catch(() => alert("تأكد من الاتصال بالإنترنت لتشغيل الصوت"));
 }
 function stopStorySpeech() { storyAudio.pause(); storyAudio.currentTime = 0; }
 function renderProphetsUI(box) {
