@@ -325,7 +325,7 @@ function showLib(type, btn) {
     const unlocked = Math.min(Math.max(diff, 1), 30);
     box.innerHTML = `<p><b>مفتوح ${unlocked} من 30 سنة:</b></p>` + SUNNAH_30.map((s, i) => {
       const ok = i < unlocked;
-      return `<div class="card" style="opacity:${ok ? 1 : 0.65}"><b>${ok ? "🔓" : "🔒"} اليوم ${i + 1}: ${ok ? s.t : "سنة مغلقة"}</b><small>${ok ? s.d : "تُفتح تلقائياً عند حلول اليوم"}</small></div>`;
+      return `<div class="card" style="opacity:${ok ? 1 : 0.65}"><b>${ok ? "🔓" : "🔒"} اليوم ${i + 1}: ${ok ? s.t : "🔒 يُفتح يوم 8/2"}</b><small>${ok ? s.d : "مغلق حتى أول يوم رمضان (8/2)"}</small></div>`;
     }).join("");
   } else if (type === "khatma") {
     let done = JSON.parse(localStorage.getItem("khatma") || "[]");
