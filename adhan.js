@@ -1,18 +1,13 @@
 
 function playBuiltInAdhan() {
-  const ctx = new (window.AudioContext || window.webkitAudioContext)();
-  const notes = [329.63, 392.00, 440.00, 392.00, 329.63, 293.66, 329.63];
-  notes.forEach((freq, i) => {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.55);
-    gain.gain.setValueAtTime(0.25, ctx.currentTime + i * 0.55);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (i + 1) * 0.55);
-    osc.connect(gain); gain.connect(ctx.destination);
-    osc.start(ctx.currentTime + i * 0.55);
-    osc.stop(ctx.currentTime + (i + 1) * 0.55);
-  });
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance("الله أكبر، الله أكبر، الله أكبر، الله أكبر، أشهد أن لا إله إلا الله، أشهد أن محمداً رسول الله، حي على الصلاة، حي على الفلاح، الله أكبر، الله أكبر، لا إله إلا الله");
+    u.lang = "ar-SA";
+    u.rate = 0.78;
+    u.pitch = 0.85;
+    window.speechSynthesis.speak(u);
+  }
 }
 
 let timings = null, lastP = "", azanPlaying = false;
