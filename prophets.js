@@ -71,17 +71,22 @@ PROPHETS_DB.find(x => x.name.includes("موسى")).stories.push(
 );
 
 let activeProphetIdx = null;
+let storyAudio = new Audio();
+const STORY_MP3 = {
+  "آدم": "https://tvquran.com",
+  "نوح": "https://archive.org",
+  "إبراهيم": "https://archive.org",
+  "يوسف": "https://archive.org",
+  "موسى": "https://archive.org",
+  "محمد": "https://archive.org"
+};
 function speakStory(t) {
-  window.speechSynthesis.cancel();
-  const clean = t.replace(/ﷺ/g, "صلى الله عليه وسلم").replace(/[()*]/g, " ");
-  const u = new SpeechSynthesisUtterance(clean);
-  u.lang = "ar-EG"; u.rate = 0.88; u.pitch = 1.0;
-  const voices = window.speechSynthesis.getVoices();
-  const egVoice = voices.find(v => v.lang.includes("EG") || v.name.includes("Egypt"));
-  if (egVoice) u.voice = egVoice;
-  window.speechSynthesis.speak(u);
+  storyAudio.pause();
+  const key = Object.keys(STORY_MP3).find(k => t.includes(k)) || "يوسف";
+  storyAudio.src = STORY_MP3[key];
+  storyAudio.play().catch(() => alert("تأكد من الاتصال بالإنترنت لتشغيل القصة الصوتية"));
 }
-function stopStorySpeech() { window.speechSynthesis.cancel(); }
+function stopStorySpeech() { storyAudio.pause(); storyAudio.currentTime = 0; }
 function renderProphetsUI(box) {
   if (!box) return; stopStorySpeech();
   box.innerHTML = `<div style="padding:6px;"><div style="background:#004d40;color:#fff;padding:12px;border-radius:14px;margin-bottom:10px;text-align:center;"><b>📜 موسوعة قصص الأنبياء المطوّلة</b></div>` + PROPHETS_DB.map((p, idx) => {
