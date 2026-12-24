@@ -94,3 +94,17 @@ function shareAppNow() {
   if (navigator.share) { navigator.share({ title: "رفيق المسلم", text: msg, url: url }).catch(() => {}); }
   else { window.open("https://wa." + "me/?text=" + encodeURIComponent(msg)); }
 }
+
+
+(function fixNavHighlight() {
+  const st = document.createElement("style");
+  st.innerHTML = "nav button { background: transparent !important; border-radius: 12px !important; opacity: 0.7; } nav button.active { background: rgba(0, 137, 123, 0.35) !important; border: 1px solid #ffd54f !important; opacity: 1 !important; color: #ffd54f !important; }";
+  document.head.appendChild(st);
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("nav button");
+    if (btn) {
+      document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+  }, true);
+})();
