@@ -24,8 +24,8 @@ function renderHomeDashboard() {
     "قال ﷺ: «خيركم من تعلم القرآن وعلمه»"
   ];
   const duas = [
+    "اللهم بلغنا رمضان لا فاقدين ولا مفقودين، وأعنا فيه على الصيام والقيام",
     "اللهم آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار",
-    "اللهم إني أسألك الهدى والتقى والعفاف والغنى",
     "يا مقلب القلوب ثبت قلبي على دينك",
     "اللهم أعني على ذكرك وشكرك وحسن عبادتك"
   ];
@@ -34,32 +34,35 @@ function renderHomeDashboard() {
   dash.id = "rafeeq-home-dash";
   dash.style.cssText = "padding:14px 12px 95px 12px;max-width:600px;margin:auto;";
   dash.innerHTML = `
-    <div style="background:linear-gradient(135deg,#00695c,#004d40);color:#fff;padding:18px;border-radius:20px;margin-bottom:14px;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,0.2);">
-      <div style="font-size:13px;color:#ffd54f;font-weight:bold;">📅 ${hijri}</div>
+    <div style="background:linear-gradient(135deg,#064e49,#022c29);color:#fff;padding:18px;border-radius:20px;margin-bottom:12px;text-align:center;border:1.5px solid #ffd54f;box-shadow:0 6px 18px rgba(0,0,0,0.3);position:relative;overflow:hidden;">
+      <div style="font-size:18px;letter-spacing:6px;opacity:0.75;margin-bottom:4px;">✨ 🌙 🏮 🌙 ✨</div>
+      <div style="font-size:14px;color:#ffd54f;font-weight:bold;">📅 ${hijri}</div>
       <div style="font-size:12px;color:#b2dfdb;margin-top:2px;">الموافق ${gregorian} م</div>
+      <div id="ramadan-countdown-pill" style="margin-top:10px;background:rgba(0,0,0,0.35);padding:6px 12px;border-radius:12px;font-size:13px;color:#ffd54f;font-weight:bold;display:inline-block;">⏳ جاري حساب المتبقي على رمضان...</div>
+    </div>
+
+    <div class="card" style="border-right:4px solid #ffd54f;margin-bottom:10px;">
+      <small style="color:#ffd54f;font-weight:bold;">📖 آية اليوم</small>
+      <p style="font-size:16px;line-height:1.8;margin:4px 0 0;font-weight:bold;">${verses[dayIdx % verses.length]}</p>
+    </div>
+
+    <div class="card" style="border-right:4px solid #00897b;margin-bottom:10px;">
+      <small style="color:#4db6ac;font-weight:bold;">🕌 حديث اليوم</small>
+      <p style="font-size:15px;line-height:1.8;margin:4px 0 0;">${hadiths[dayIdx % hadiths.length]}</p>
     </div>
 
     <div class="card" style="border-right:4px solid #ffd54f;margin-bottom:12px;">
-      <small style="color:#ffd54f;font-weight:bold;">📖 آية اليوم</small>
-      <p style="font-size:16px;line-height:1.8;margin:6px 0 0;font-weight:bold;">${verses[dayIdx % verses.length]}</p>
+      <small style="color:#ffd54f;font-weight:bold;">🤲 دعاء اليوم</small>
+      <p style="font-size:15px;line-height:1.8;margin:4px 0 0;">${duas[dayIdx % duas.length]}</p>
     </div>
 
-    <div class="card" style="border-right:4px solid #00897b;margin-bottom:12px;">
-      <small style="color:#00897b;font-weight:bold;">🕌 حديث اليوم</small>
-      <p style="font-size:15px;line-height:1.8;margin:6px 0 0;">${hadiths[dayIdx % hadiths.length]}</p>
-    </div>
-
-    <div class="card" style="border-right:4px solid #4db6ac;margin-bottom:14px;">
-      <small style="color:#4db6ac;font-weight:bold;">🤲 دعاء اليوم</small>
-      <p style="font-size:15px;line-height:1.8;margin:6px 0 0;">${duas[dayIdx % duas.length]}</p>
-    </div>
-
-    <div onclick="document.querySelectorAll('nav button').forEach(b=>{if(b.innerText.includes('المتنافسون'))b.click()})" style="background:linear-gradient(135deg,rgba(255,213,79,0.18),rgba(0,137,123,0.18));border:1px solid #ffd54f;padding:14px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;">
-      <div>
-        <b style="color:#ffd54f;font-size:15px;">🏆 سباق الحسنات والمراكز</b><br>
-        <small>تصدّر المنصة واجمع النقاط يومياً!</small>
+    <div style="display:flex;gap:8px;">
+      <div onclick="document.querySelectorAll('nav button').forEach(b=>{if(b.innerText.includes('المتنافسون'))b.click()})" style="flex:1;background:linear-gradient(135deg,#ffd54f,#ffb300);color:#000;padding:12px;border-radius:14px;text-align:center;font-weight:900;font-size:13px;cursor:pointer;">
+        🏆 سباق الحسنات
       </div>
-      <span style="background:#ffd54f;color:#000;padding:6px 12px;border-radius:10px;font-weight:bold;font-size:12px;">دخول ◀</span>
+      <div onclick="window.open('https://wa.me('حمّل تطبيق رفيق المسلم 🌙 مصحف وأذان وقصص أنبياء ومسابقة حسنات: https://github.io'))" style="flex:1;background:#00897b;color:#fff;padding:12px;border-radius:14px;text-align:center;font-weight:900;font-size:13px;cursor:pointer;">
+        📲 شارك التطبيق (+20)
+      </div>
     </div>
   `;
   header.insertAdjacentElement("afterend", dash);
@@ -68,7 +71,19 @@ function renderHomeDashboard() {
     const activeBtn = document.querySelector("nav button.active");
     const isHome = !activeBtn || activeBtn.innerText.includes("الرئيسية");
     dash.style.display = isHome ? "block" : "none";
-  }, 200);
+
+    const pill = document.getElementById("ramadan-countdown-pill");
+    if (pill) {
+      const diff = new Date(2027, 1, 8) - new Date();
+      if (diff > 0) {
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        pill.innerText = `🌙 متبقي على رمضان: ${d} يوم و ${h} ساعة`;
+      } else {
+        pill.innerText = "🌙 رمضان كريم • كل عام وأنتم بخير";
+      }
+    }
+  }, 500);
 }
 window.addEventListener("DOMContentLoaded", renderHomeDashboard);
 if (document.readyState !== "loading") renderHomeDashboard();
