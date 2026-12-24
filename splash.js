@@ -1,5 +1,5 @@
 (function showRafeeqSplash() {
-  if (sessionStorage.getItem("rafeeq_splashed")) return;
+  // always show on load
   sessionStorage.setItem("rafeeq_splashed", "1");
 
   const style = document.createElement("style");
