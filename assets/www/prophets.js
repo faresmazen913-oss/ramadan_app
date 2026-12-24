@@ -78,9 +78,9 @@ let activeProphetIdx = null;
 function speakStory(t) {
   if (!("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
-  const clean = t.replace(/ﷺ/g, "صلى الله عليه وسلم").replace(/[()*\n]+/g, " ");
+  const clean = t.replace(/ﷺ/g, "صلى الله عليه وسلم").replace(/[()*]+/g, " ").replace(/\n+/g, ". ");
   const u = new SpeechSynthesisUtterance(clean);
-  u.lang = "ar-EG"; u.rate = 0.95; u.pitch = 1.05;
+  u.lang = "ar-EG"; u.rate = 0.78; u.pitch = 0.98;
   window.speechSynthesis.speak(u);
 }
 function stopStorySpeech() { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }
