@@ -57,8 +57,7 @@
       </div>
       <div class="card" style="border-right:4px solid #ffd54f;margin-bottom:10px;"><small style="color:#ffd54f;font-weight:bold;">📖 آية اليوم</small><p style="font-size:16px;font-weight:bold;margin:4px 0 0;">${verses[idx % verses.length]}</p></div>
       <div class="card" style="border-right:4px solid #00897b;margin-bottom:10px;"><small style="color:#4db6ac;font-weight:bold;">🕌 حديث اليوم</small><p style="font-size:15px;margin:4px 0 0;">${hadiths[idx % hadiths.length]}</p></div>
-      <div class="card" style="border-right:4px solid #ffd54f;margin-bottom:12px;"><small style="color:#ffd54f;font-weight:bold;">🤲 دعاء اليوم</small><p style="font-size:15px;margin:4px 0 0;">${duas[idx % duas.length]}</p></div>
-    `;
+      <div class="card" style="border-right:4px solid #ffd54f;margin-bottom:12px;"><small style="color:#ffd54f;font-weight:bold;">🤲 دعاء اليوم</small><p style="font-size:15px;margin:4px 0 0;">${duas[idx % duas.length]}</p></div><div style="display:flex;gap:8px;margin-top:10px;"><div onclick="document.querySelectorAll('nav button').forEach(b=>{if(b.innerText.includes('المتنافسون'))b.click()})" style="flex:1;background:linear-gradient(135deg,#ffd54f,#ffb300);color:#000;padding:12px;border-radius:14px;text-align:center;font-weight:900;font-size:13px;cursor:pointer;">🏆 سباق الحسنات</div><div onclick="if(typeof changePts==='function')changePts(20);window.open('https://wa.'+'me/?text='+encodeURIComponent('حمّل تطبيق رفيق المسلم 🌙: https://faresmazen913-oss.github))" style="flex:1;background:#00897b;color:#fff;padding:12px;border-radius:14px;text-align:center;font-weight:900;font-size:13px;cursor:pointer;">📲 شارك التطبيق (+20)</div></div>`;
     header.insertAdjacentElement("afterend", box);
 
     setInterval(() => {
