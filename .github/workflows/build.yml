@@ -56,7 +56,7 @@ jobs:
                       d.ellipse([w*0.62, h*0.36, w*0.74, h*0.48], fill=(255, 213, 79, 255))
                       img.save(p)
           PY
-      - run: flutter pub get
+      - run: pip install pillow && python3 make_icon.py && flutter pub get
       - run: flutter build apk --release --split-per-abi
       - uses: actions/upload-artifact@v4
         with:
