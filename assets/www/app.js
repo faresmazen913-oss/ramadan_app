@@ -321,11 +321,11 @@ function showLib(type, btn) {
   if (type === "sunnah") {
     let start = localStorage.getItem("ramadan_start");
     if (!start) { start = new Date().toDateString(); localStorage.setItem("ramadan_start", start); }
-    const diff = Math.floor((new Date() - new Date(start)) / 86400000) + 1;
-    const unlocked = Math.min(Math.max(diff, 1), 30);
+    const diff = Math.floor((new Date() - new Date(2027, 1, 8)) / 86400000) + 1;
+    const unlocked = diff > 0 ? Math.min(diff, 30) : 0;
     box.innerHTML = `<p><b>مفتوح ${unlocked} من 30 سنة:</b></p>` + SUNNAH_30.map((s, i) => {
       const ok = i < unlocked;
-      return `<div class="card" style="opacity:${ok ? 1 : 0.65}"><b>${ok ? "🔓" : "🔒"} اليوم ${i + 1}: ${ok ? s.t : "🔒 يُفتح يوم 8/2"}</b><small>${ok ? s.d : "مغلق حتى أول يوم رمضان (8/2)"}</small></div>`;
+      return `<div class="card" style="opacity:${ok ? 1 : 0.65}"><b>${ok ? "🔓" : "🔒"} اليوم ${i + 1}: ${ok ? s.t : "🔒 🔒 يُفتح يوم 8/2"}</b><small>${ok ? s.d : "مغلق حتى أول يوم رمضان (8/2)"}</small></div>`;
     }).join("");
   } else if (type === "khatma") {
     let done = JSON.parse(localStorage.getItem("khatma") || "[]");
