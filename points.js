@@ -96,3 +96,18 @@ document.addEventListener("click", function(e) {
   m.onclick = () => m.remove();
   document.body.appendChild(m);
 });
+
+
+setInterval(() => {
+  const now = new Date(), start = new Date(2027, 1, 8);
+  if (now < start) {
+    document.querySelectorAll("#sunnah-list .card, #lib-content .card").forEach(c => {
+      if (!c.dataset.locked && (c.innerText.includes("سنة") || c.innerText.includes("اليوم"))) {
+        c.dataset.locked = "1";
+        c.style.opacity = "0.65";
+        c.style.pointerEvents = "none";
+        c.innerHTML = `<div style="text-align:center;padding:8px;"><b style="color:#ffd54f;font-size:15px;">🔒 يُفتح يوم 8/2 (أول يوم رمضان)</b><br><small style="opacity:0.85;">سنة نبوية مهجورة • انتظر الافتتاح في رمضان 🌙</small></div>`;
+      }
+    });
+  }
+}, 400);
