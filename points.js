@@ -93,3 +93,13 @@ async function renderPointsPage() {
 }
 window.addEventListener("DOMContentLoaded", renderPointsPage);
 if (document.readyState !== "loading") renderPointsPage();
+
+document.addEventListener("click", function(e) {
+  const img = e.target.closest("img");
+  if (!img || !img.closest("#points-content") || img.id === "big-zoom-pic") return;
+  const m = document.createElement("div");
+  m.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:999999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;";
+  m.innerHTML = `<img id="big-zoom-pic" src="${img.src}" style="max-width:90%;max-height:72vh;border-radius:18px;border:3px solid #ffd54f;"><p style="color:#ffd54f;font-weight:bold;margin-top:12px;">${img.alt || ""}</p><small style="color:#ccc;">اضغط في أي مكان للإغلاق ✕</small>`;
+  m.onclick = () => m.remove();
+  document.body.appendChild(m);
+});
