@@ -70,36 +70,26 @@ PROPHETS_DB.find(x => x.name.includes("موسى")).stories.push(
   { title: "قصة موسى والخضر عليهما السلام", text: "التقى موسى بالعبد الصالح الخضر ليتعلم من علمه، فرأى خرق السفينة وقتل الغلام وإقامة الجدار، فبين له الخضر الحكمة الإلهية وراء كل فعل." }
 );
 
-let activeProphetIdx = null;
-let storyAudio = new Audio();
-let storyQueue = [], isReadingStory = false;
 
+
+let activeProphetIdx = null, storyAudio = new Audio(), storyQueue = [], isReadingStory = false;
 function speakStory(t) {
   stopStorySpeech();
-  const clean = t.replace(/ﷺ/g, "صلى الله عليه وسلم").replace(/[()*
-]+/g, " ");
+  const clean = t.replace(/ﷺ/g, "صلى الله عليه وسلم").replace(/[()*\n]+/g, " ");
   storyQueue = clean.match(/[^.،!؟]+[.،!؟]*/g) || [clean];
   isReadingStory = true;
   playNextChunk();
 }
-
 function playNextChunk() {
   if (!isReadingStory || storyQueue.length === 0) { isReadingStory = false; return; }
   const chunk = storyQueue.shift().trim();
   if (!chunk) { playNextChunk(); return; }
-  const url = "https://translate.google." + "com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q=" + encodeURIComponent(chunk.slice(0, 180));
-  storyAudio.src = url;
+  storyAudio.src = "https://translate.google." + "com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q=" + encodeURIComponent(chunk.slice(0, 180));
   storyAudio.onended = () => playNextChunk();
   storyAudio.onerror = () => playNextChunk();
-  storyAudio.play().catch(() => alert("تأكد من الاتصال بالإنترنت لتشغيل القارئ"));
+  storyAudio.play().catch(() => alert("تأكد من الاتصال بالإنترنت"));
 }
-
-function stopStorySpeech() {
-  isReadingStory = false;
-  storyQueue = [];
-  storyAudio.pause();
-  storyAudio.currentTime = 0;
-}
+function stopStorySpeech() { isReadingStory = false; storyQueue = []; storyAudio.pause(); storyAudio.currentTime = 0; }
 function renderProphetsUI(box) {
   if (!box) return; stopStorySpeech();
   box.innerHTML = `<div style="padding:6px;"><div style="background:#004d40;color:#fff;padding:12px;border-radius:14px;margin-bottom:10px;text-align:center;"><b>📜 موسوعة قصص الأنبياء المطوّلة</b></div>` + PROPHETS_DB.map((p, idx) => {
