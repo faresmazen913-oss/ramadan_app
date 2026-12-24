@@ -9,6 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_local_notifications: ^17.2.2
+  timezone: ^0.9.4
   webview_flutter: ^4.4.2
 
 flutter:

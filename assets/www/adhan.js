@@ -1,3 +1,10 @@
+
+function sendTimingsToNative(t) {
+  try {
+    if (window.AdhanChannel) window.AdhanChannel.postMessage(JSON.stringify(t));
+  } catch(_) {}
+}
+
 const CITIES = {
   "مصر - طنطا": "Tanta,Egypt",
   "مصر - القاهرة": "Cairo,Egypt",

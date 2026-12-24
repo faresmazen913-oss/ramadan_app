@@ -1,63 +1,76 @@
-import 'dart:io';
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:timezone/data/latest_all.dart' as tz;
+import 'package:timezone/timezone.dart' as tz;
 
-void main() {
-  runApp(const MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: RafeeqWebApp(),
-  ));
+final FlutterLocalNotificationsPlugin notifPlugin = FlutterLocalNotificationsPlugin();
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  tz.initializeTimeZones();
+  const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
+  await notifPlugin.initialize(const InitializationSettings(android: androidInit));
+  await notifPlugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()?.requestNotificationsPermission();
+  await notifPlugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()?.requestExactAlarmsPermission();
+  runApp(const MaterialApp(debugShowCheckedModeBanner: false, home: RafeeqApp()));
 }
 
-class RafeeqWebApp extends StatefulWidget {
-  const RafeeqWebApp({super.key});
+Future<void> scheduleAdhanAlarms(String jsonStr) async {
+  try {
+    final Map<String, dynamic> t = jsonDecode(jsonStr);
+    await notifPlugin.cancelAll();
+    const names = {'Fajr': 'الفجر', 'Dhuhr': 'الظهر', 'Asr': 'العصر', 'Maghrib': 'المغرب', 'Isha': 'العشاء'};
+    int id = 1;
+    final now = DateTime.now();
+    for (final entry in names.entries) {
+      final raw = (t[entry.key] ?? '').toString().trim();
+      if (raw.length >= 5) {
+        final parts = raw.substring(0, 5).split(':');
+        final h = int.parse(parts[0]), m = int.parse(parts[1]);
+        var dt = DateTime(now.year, now.month, now.day, h, m);
+        if (dt.isBefore(now)) dt = dt.add(const Duration(days: 1));
+        await notifPlugin.zonedSchedule(
+          id++,
+          '🕌 حان الآن موعد أذان ${entry.value}',
+          'الصلاة خير من النوم • رفيق المسلم',
+          tz.TZDateTime.from(dt, tz.local),
+          const NotificationDetails(
+            android: AndroidNotificationDetails(
+              'adhan_channel_id', 'مواقيت الأذان',
+              importance: Importance.max, priority: Priority.high,
+              sound: RawResourceAndroidNotificationSound('azan'),
+              playSound: true, fullScreenIntent: true,
+            ),
+          ),
+          androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+          uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime,
+          matchDateTimeComponents: DateTimeComponents.time,
+        );
+      }
+    }
+  } catch (_) {}
+}
 
+class RafeeqApp extends StatefulWidget {
+  const RafeeqApp({super.key});
   @override
-  State<RafeeqWebApp> createState() => _RafeeqWebAppState();
+  State<RafeeqApp> createState() => _RafeeqAppState();
 }
 
-class _RafeeqWebAppState extends State<RafeeqWebApp> {
-  late final WebViewController _controller;
-  final String liveUrl = 'https://faresmazen913-oss.github.io/ramadan_app/';
-
+class _RafeeqAppState extends State<RafeeqApp> {
+  late final WebViewController ctrl;
   @override
   void initState() {
     super.initState();
-    _controller = WebViewController()
+    ctrl = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setNavigationDelegate(
-        NavigationDelegate(
-          onWebResourceError: (WebResourceError error) {
-            if (error.isForMainFrame ?? true) {
-              _controller.loadFlutterAsset('assets/www/index.html');
-            }
-          },
-        ),
-      );
-    _loadApp();
+      ..addJavaScriptChannel('AdhanChannel', onMessageReceived: (msg) => scheduleAdhanAlarms(msg.message))
+      ..loadRequest(Uri.parse('https://faresmazen913-oss.github.io/ramadan_app/?v=${DateTime.now().millisecondsSinceEpoch}'));
   }
-
-  Future<void> _loadApp() async {
-    try {
-      final result = await InternetAddress.lookup('faresmazen913-oss.github.io')
-          .timeout(const Duration(seconds: 3));
-      if (result.isNotEmpty && result[0].rawAddress.isNotEmpty) {
-        await _controller.loadRequest(
-          Uri.parse('$liveUrl?v=${DateTime.now().millisecondsSinceEpoch}'),
-        );
-        return;
-      }
-    } catch (_) {}
-    await _controller.loadFlutterAsset('assets/www/index.html');
-  }
-
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFF0A2E22),
-      body: SafeArea(
-        child: WebViewWidget(controller: _controller),
-      ),
-    );
+    return Scaffold(backgroundColor: const Color(0xFF004D40), body: SafeArea(child: WebViewWidget(controller: ctrl)));
   }
 }

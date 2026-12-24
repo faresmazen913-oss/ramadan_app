@@ -14,15 +14,42 @@ jobs:
           channel: stable
       - run: flutter create . --platforms android
       - run: |
+          pip install pillow
+          mkdir -p android/app/src/main/res/raw
+          curl -L "https://islamcan.com" -o android/app/src/main/res/raw/azan.mp3
           python3 - << "PY"
+          import os, re
+          from PIL import Image, ImageDraw
           m = "android/app/src/main/AndroidManifest.xml"
           s = open(m).read()
-          s = s.replace("<application", "<uses-permission android:name=\"android.permission.INTERNET\"/>\n    <application android:usesCleartextTraffic=\"true\"", 1)
+          perms = """<uses-permission android:name="android.permission.INTERNET"/>
+              <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+              <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+              <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+              <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
+              <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+              <uses-permission android:name="android.permission.WAKE_LOCK"/>
+              <application android:usesCleartextTraffic="true\""""
+          s = s.replace("<application", perms, 1)
+          s = re.sub(r"android:label=\"[^\"]+\"", "android:label=\"رفيق المسلم\"", s, count=1)
           open(m, "w").write(s)
+          res = "android/app/src/main/res"
+          for f in os.listdir(res):
+              if f.startswith("mipmap-"):
+                  p = os.path.join(res, f, "ic_launcher.png")
+                  if os.path.exists(p):
+                      sz = Image.open(p).size
+                      img = Image.new("RGBA", sz, (0, 77, 64, 255))
+                      d = ImageDraw.Draw(img)
+                      w, h = sz
+                      d.ellipse([w*0.18, h*0.18, w*0.82, h*0.82], fill=(255, 213, 79, 255))
+                      d.ellipse([w*0.32, h*0.14, w*0.90, h*0.76], fill=(0, 77, 64, 255))
+                      d.ellipse([w*0.62, h*0.36, w*0.74, h*0.48], fill=(255, 213, 79, 255))
+                      img.save(p)
           PY
       - run: flutter pub get
       - run: flutter build apk --release --split-per-abi
       - uses: actions/upload-artifact@v4
         with:
-          name: ramadan-apk-lite
+          name: rafeeq-muslim-final-apk
           path: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
