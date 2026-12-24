@@ -1,0 +1,19 @@
+name: ramadan_app
+description: تطبيق رفيق المسلم
+publish_to: 'none'
+version: 3.0.0+3
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_local_notifications: ^17.2.2
+  timezone: ^0.9.4
+  webview_flutter: ^4.4.2
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/www/
