@@ -8,7 +8,7 @@ function fmt12(t) {
 
 function sendTimingsToNative(t) {
   try {
-    if (window.AdhanChannel) window.AdhanChannel.postMessage(JSON.stringify(t)); localStorage.setItem("native_alarm_synced", "1");
+    if (window.AdhanChannel) window.AdhanChannel.postMessage(JSON.stringify(t));
   } catch(_) {}
 }
 
