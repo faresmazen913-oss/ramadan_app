@@ -71,7 +71,16 @@ PROPHETS_DB.find(x => x.name.includes("موسى")).stories.push(
 );
 
 let activeProphetIdx = null;
-function speakStory(t) { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "ar-EG"; const v = window.speechSynthesis.getVoices().find(x => x.lang.includes("EG")); if (v) u.voice = v; u.rate = 0.92; window.speechSynthesis.speak(u); }
+function speakStory(t) {
+  window.speechSynthesis.cancel();
+  const clean = t.replace(/ﷺ/g, "صلى الله عليه وسلم").replace(/[()*]/g, " ");
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = "ar-EG"; u.rate = 0.88; u.pitch = 1.0;
+  const voices = window.speechSynthesis.getVoices();
+  const egVoice = voices.find(v => v.lang.includes("EG") || v.name.includes("Egypt"));
+  if (egVoice) u.voice = egVoice;
+  window.speechSynthesis.speak(u);
+}
 function stopStorySpeech() { window.speechSynthesis.cancel(); }
 function renderProphetsUI(box) {
   if (!box) return; stopStorySpeech();
