@@ -74,14 +74,15 @@ PROPHETS_DB.find(x => x.name.includes("موسى")).stories.push(
 
 
 
+
+
 let activeProphetIdx = null;
 function speakStory(t) {
   if (!("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
-  const clean = t.replace(/ﷺ/g, "صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم").replace(/آدم/g, "آدَم").replace(/إبليس/g, "إِبْلِيس").replace(/الملائكة/g, "المَلَائِكَة").replace(/إبراهيم/g, "إِبْرَاهِيم").replace(/إسماعيل/g, "إِسْمَاعِيل").replace(/إسحاق/g, "إِسْحَاق").replace(/يعقوب/g, "يَعْقُوب").replace(/يوسف/g, "يُوسُف").replace(/موسى/g, "مُوسَى").replace(/فرعون/g, "فِرْعَوْن").replace(/سليمان/g, "سُلَيْمَان").replace(/داود/g, "دَاوُود").replace(/عيسى/g, "عِيسَى").replace(/يونس/g, "يُونُس").replace(/أيوب/g, "أَيُّوب").replace(/شعيب/g, "شُعَيْب").replace(/زكريا/g, "زَكَرِيَّا").replace(/يحيى/g, "يَحْيَى").replace(/الكعبة/g, "الكَعْبَة").replace(/جبريل/g, "جِبْرِيل").replace(/[()*]+/g, " ").replace(/
-+/g, ". ");
+  const clean = t.replace(/ﷺ/g, "صلى الله عليه وسلم").replace(/آدم/g, "آدَم").replace(/إبليس/g, "إِبْلِيس").replace(/الملائكة/g, "المَلَائِكَة").replace(/إبراهيم/g, "إِبْرَاهِيم").replace(/يوسف/g, "يُوسُف").replace(/موسى/g, "مُوسَى").replace(/فرعون/g, "فِرْعَوْن");
   const u = new SpeechSynthesisUtterance(clean);
-  u.lang = "ar-EG"; u.rate = 0.78; u.pitch = 0.98;
+  u.lang = "ar-EG"; u.rate = 0.8;
   window.speechSynthesis.speak(u);
 }
 function stopStorySpeech() { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }
