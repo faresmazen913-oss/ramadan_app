@@ -58,9 +58,7 @@ async function renderPointsPage() {
     if (data) { const list = Object.values(data).filter(u => u && u.name); if (list.length > 0) users = list; }
   } catch (_) {}
   if (!users.find(u => u.uid === "DEV_FARES")) users.push({ uid: "DEV_FARES", name: "فارس (مطور التطبيق)", pts: 10000, avatar: isDev() ? uavatar : "", dev: true });
-  while (users.length < 10) { users.push({ uid: "EMPTY_" + users.length, name: "مركز متاح", pts: 0, avatar: "", dev: false }); });
-    bi++;
-  }
+  while (users.length < 10) users.push({ uid: "EMPTY_" + users.length, name: "مركز متاح", pts: 0, avatar: "", dev: false });
   users.sort((a, b) => (b.pts || 0) - (a.pts || 0));
 
   const order = [users[1], users[0], users[2]];
@@ -73,6 +71,7 @@ async function renderPointsPage() {
   }).join("");
 
   const rest = users.slice(3, 10).map((u, i) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;margin:6px 0;border-radius:12px;background:var(--card);border:1px solid var(--border);"><div style="display:flex;align-items:center;gap:10px;"><b style="color:#ffd54f;min-width:24px;">#${i+4}</b>${u.avatar?`<img src="${u.avatar}" style="width:32px;height:32px;border-radius:50%;object-fit:cover;">`:`<div style="width:32px;height:32px;border-radius:50%;background:#004d40;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:13px;">${u.name[0]}</div>`}<span><b>${u.name}</b> ${u.dev?"👑":""}</span></div><span style="background:#00897b;color:#fff;padding:4px 10px;border-radius:10px;font-weight:bold;font-size:12px;">${u.pts} نقطة</span></div>`).join("");
+
   box.innerHTML = `<div style="background:linear-gradient(135deg,#00695c,#004d40);color:#fff;padding:16px;border-radius:18px;text-align:center;"><div style="display:flex;justify-content:space-between;"><label style="background:rgba(255,255,255,0.2);padding:5px 10px;border-radius:8px;font-size:12px;cursor:pointer;">📷 صورتك<input type="file" accept="image/*" onchange="handleAvatarUpload(event)" style="display:none;"></label><button onclick="verifyDev()" style="background:rgba(255,255,255,0.2);color:#ffd54f;border:none;padding:5px 10px;border-radius:8px;">👑</button></div>${uavatar?`<img src="${uavatar}" style="width:66px;height:66px;border-radius:50%;object-fit:cover;border:3px solid #ffd54f;margin-top:6px;">`:""}<h2 style="color:#ffd54f;margin:6px 0;">${getPts()} نقطة</h2>${uname?`<p style="margin:4px 0;">مرحباً <b>${uname}</b> ${isDev()?'👑 (مطور التطبيق)':''}</p>`:`<div style="margin-top:8px;display:flex;gap:6px;"><input id="uname-inp" placeholder="اكتب اسمك..." style="flex:1;padding:8px;border-radius:8px;border:none;"><button onclick="setUserName()" style="background:#ffd54f;border:none;padding:8px 14px;border-radius:8px;font-weight:bold;">حفظ</button></div>`}</div><h3 style="margin:14px 0 8px;">🏆 منصة التتويج</h3><div style="display:flex;gap:6px;align-items:flex-end;margin-bottom:12px;">${podium}</div><h4 style="margin:10px 0 6px;opacity:0.85;">📋 باقي الـ 10 مراكز الأولى</h4>${rest}`;
 }
 window.addEventListener("DOMContentLoaded", renderPointsPage);
