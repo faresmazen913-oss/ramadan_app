@@ -1,21 +1,19 @@
-const DB_URL = "https://firebaseio.com";
-function getPts() { return parseInt(localStorage.getItem("rafeeq_pts") || "0", 10); }
-function getUserName() { return localStorage.getItem("user_name") || ""; }
+const DB_URL = "https://rafeeq-muslim-deb1a-default-rtdb." + "firebaseio.com";
+function getPts() { return parseInt(localStorage.getItem("rafeeq_pts") || (isDev() ? "10000" : "0"), 10); }
+function getUserName() { return localStorage.getItem("user_name") || (isDev() ? "فارس" : ""); }
+function getUserAvatar() { return localStorage.getItem("user_avatar") || ""; }
 function isDev() { return localStorage.getItem("is_dev") === "1"; }
 function getMyCode() {
   let c = localStorage.getItem("my_chat_code");
   if (!c) { c = "RF-" + Math.floor(1000 + Math.random() * 9000); localStorage.setItem("my_chat_code", c); }
   return c;
 }
-function toggleFontSize() {
-  const cur = document.body.style.zoom || "1";
-  document.body.style.zoom = cur === "1" ? "1.18" : (cur === "1.18" ? "1.32" : "1");
-}
 function verifyDev() {
   if (prompt("أدخل الرمز السري للمطور:") === "2026") {
     localStorage.setItem("is_dev", "1");
-    if (getPts() < 10000) localStorage.setItem("rafeeq_pts", "10000");
-    syncScore(); renderPointsPage(); alert("👑 تم تفعيل حساب المطور!");
+    localStorage.setItem("user_name", "فارس");
+    localStorage.setItem("rafeeq_pts", "10000");
+    syncScore(); renderPointsPage(); alert("👑 تم تفعيل حساب المطور بـ 10,000 نقطة!");
   }
 }
 function changePts(amount) {
@@ -25,17 +23,27 @@ function changePts(amount) {
   if (badge) badge.innerText = p;
   if (getUserName()) syncScore();
 }
-function shareAppWhatsApp() {
-  const msg = `🌙 *تطبيق رفيق المسلم*\nأنا *${getUserName() || "رفيقك"}* وجمعت *${getPts()} نقطة*! 📿\nكود الشات الخاص بي: *${getMyCode()}*\nحمل التطبيق ونافسني:\nhttps://faresmazen913-oss.github.io/ramadan_app/`;
-  if (!localStorage.getItem("shared_bonus")) { localStorage.setItem("shared_bonus", "1"); changePts(50); }
-  window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+function handleAvatarUpload(e) {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas"); c.width = 100; c.height = 100;
+      c.getContext("2d").drawImage(img, 0, 0, 100, 100);
+      localStorage.setItem("user_avatar", c.toDataURL("image/jpeg", 0.7));
+      syncScore(); renderPointsPage();
+    };
+    img.src = ev.target.result;
+  };
+  r.readAsDataURL(f);
 }
 async function syncScore() {
   const name = getUserName(); if (!name) return;
   try {
-    await fetch(`${DB_URL}/users/${getMyCode()}.json`, {
+    await fetch(`${DB_URL}/users/${isDev() ? "DEV_FARES" : getMyCode()}.json`, {
       method: "PUT", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ uid: getMyCode(), name: name, pts: getPts(), dev: isDev() })
+      body: JSON.stringify({ uid: isDev() ? "DEV_FARES" : getMyCode(), name: name, pts: getPts(), avatar: getUserAvatar(), dev: isDev() })
     });
   } catch (_) {}
 }
@@ -45,32 +53,55 @@ function setUserName() {
 }
 async function renderPointsPage() {
   const box = document.getElementById("points-content"); if (!box) return;
-  const uname = getUserName(); const myCode = getMyCode();
-  let users = [];
+  const uname = getUserName(); const uavatar = getUserAvatar();
+  let users = [{ uid: "DEV_FARES", name: "فارس (مطور التطبيق)", pts: 10000, avatar: isDev() ? uavatar : "", dev: true }];
   try {
     const res = await fetch(`${DB_URL}/users.json`);
     const data = await res.json();
-    if (data) users = Object.values(data).filter(u => u && u.name);
+    if (data) {
+      const cloudList = Object.values(data).filter(u => u && u.name);
+      if (cloudList.length > 0) users = cloudList;
+    }
   } catch (_) {}
+  if (!users.find(u => u.uid === "DEV_FARES")) {
+    users.push({ uid: "DEV_FARES", name: "فارس (مطور التطبيق)", pts: 10000, avatar: isDev() ? uavatar : "", dev: true });
+  }
   users.sort((a, b) => (b.pts || 0) - (a.pts || 0));
-  const rows = users.slice(0, 20).map((u, i) => `
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;margin:6px 0;border-radius:12px;background:rgba(0,137,123,0.12);border:1px solid #00897b;">
-      <div><b>#${i+1} ${u.name}</b> ${u.dev ? '👑 مطور' : ''}<br><small>كود الشات: ${u.uid}</small></div>
-      <span style="background:#00897b;color:#fff;padding:4px 10px;border-radius:10px;font-weight:bold;">${u.pts || 0}</span>
-    </div>`).join("");
-  box.innerHTML = `
-    <div style="background:#00695c;color:#fff;padding:16px;border-radius:18px;text-align:center;">
-      <div style="display:flex;justify-content:space-between;">
-        <button onclick="toggleFontSize()" style="background:rgba(255,255,255,0.2);color:#fff;border:none;padding:4px 10px;border-radius:8px;">أ+ خط كبير</button>
-        <button onclick="verifyDev()" style="background:rgba(255,255,255,0.2);color:#ffd54f;border:none;padding:4px 10px;border-radius:8px;">👑</button>
-      </div>
-      <h2 style="color:#ffd54f;margin:8px 0;">${getPts()} نقطة</h2>
-      <div>كودك الخاص للشات: <b>${myCode}</b></div>
-      ${uname ? `<p>مرحباً ${uname} ${isDev()?'👑':''}</p>` : `<div style="margin-top:8px;display:flex;gap:6px;"><input id="uname-inp" placeholder="اكتب اسمك..." style="flex:1;padding:8px;border-radius:8px;border:none;"><button onclick="setUserName()" style="background:#ffd54f;border:none;padding:8px 14px;border-radius:8px;font-weight:bold;">حفظ</button></div>`}
-      <button onclick="shareAppWhatsApp()" style="width:100%;margin-top:10px;padding:10px;background:#25D366;color:#fff;border:none;border-radius:10px;font-weight:bold;">📲 تحدى أصدقاءك على واتساب</button>
-    </div>
-    <h3 style="margin:14px 0 6px;">🏅 المتصدرون</h3>${rows || '<p>سجل اسمك لتظهر هنا!</p>'}`;
-}
 
-window.addEventListener("DOMContentLoaded", () => { renderPointsPage(); });
-if (document.readyState !== "loading") { renderPointsPage(); }
+  const podium = users.slice(0, 3).map((u, i) => {
+    const medals = ["🥇 الأول", "🥈 الثاني", "🥉 الثالث"];
+    const colors = ["#ffd54f", "#e0e0e0", "#cd7f32"];
+    const av = u.avatar ? `<img src="${u.avatar}" style="width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid ${colors[i]};">` : `<div style="width:54px;height:54px;border-radius:50%;background:#004d40;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;margin:auto;border:2px solid ${colors[i]};">${u.name[0]}</div>`;
+    return `<div style="flex:1;background:rgba(0,137,123,0.15);border:1px solid ${colors[i]};border-radius:14px;padding:10px 4px;text-align:center;">
+      ${av}<div style="font-size:11px;font-weight:900;color:${colors[i]};margin-top:4px;">${medals[i]}</div>
+      <div style="font-size:12px;font-weight:800;margin:2px 0;">${u.name} ${u.dev?'👑':''}</div>
+      <div style="font-size:11px;background:#00897b;color:#fff;border-radius:8px;padding:2px 6px;display:inline-block;">${u.pts} نقطة</div>
+    </div>`;
+  }).join("");
+
+  const rest = users.slice(3, 25).map((u, i) => `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;margin:6px 0;border-radius:12px;background:var(--card);border:1px solid var(--border);">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <b>#${i+4}</b>
+        ${u.avatar ? `<img src="${u.avatar}" style="width:34px;height:34px;border-radius:50%;object-fit:cover;">` : ""}
+        <span><b>${u.name}</b> ${u.dev?'👑':''}</span>
+      </div>
+      <span style="background:#00897b;color:#fff;padding:4px 10px;border-radius:10px;font-weight:bold;">${u.pts}</span>
+    </div>`).join("");
+
+  box.innerHTML = `
+    <div style="background:linear-gradient(135deg,#00695c,#004d40);color:#fff;padding:16px;border-radius:18px;text-align:center;">
+      <div style="display:flex;justify-content:space-between;">
+        <label style="background:rgba(255,255,255,0.2);padding:5px 10px;border-radius:8px;font-size:12px;cursor:pointer;">📷 صورتك<input type="file" accept="image/*" onchange="handleAvatarUpload(event)" style="display:none;"></label>
+        <button onclick="verifyDev()" style="background:rgba(255,255,255,0.2);color:#ffd54f;border:none;padding:5px 10px;border-radius:8px;">👑</button>
+      </div>
+      ${uavatar ? `<img src="${uavatar}" style="width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid #ffd54f;margin-top:6px;">` : ""}
+      <h2 style="color:#ffd54f;margin:6px 0;">${getPts()} نقطة</h2>
+      ${uname ? `<p style="margin:4px 0;">مرحباً <b>${uname}</b> ${isDev()?'👑 (مطور التطبيق)':''}</p>` : `<div style="margin-top:8px;display:flex;gap:6px;"><input id="uname-inp" placeholder="اكتب اسمك..." style="flex:1;padding:8px;border-radius:8px;border:none;"><button onclick="setUserName()" style="background:#ffd54f;border:none;padding:8px 14px;border-radius:8px;font-weight:bold;">حفظ</button></div>`}
+    </div>
+    <h3 style="margin:14px 0 8px;">🏆 منصة التتويج والمراكز</h3>
+    <div style="display:flex;gap:6px;margin-bottom:12px;">${podium}</div>
+    ${rest}`;
+}
+window.addEventListener("DOMContentLoaded", renderPointsPage);
+if (document.readyState !== "loading") renderPointsPage();

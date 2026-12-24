@@ -1,4 +1,30 @@
 
+function renderRamadanSunnah(box) {
+  const now = new Date();
+  const ramadanStart = new Date(now.getFullYear(), 1, 8);
+  if (now.getMonth() > 1 || (now.getMonth() === 1 && now.getDate() >= 8)) {
+    const diffDays = Math.floor((now - ramadanStart) / (1000 * 60 * 60 * 24)) + 1;
+    const unlockedCount = Math.min(30, Math.max(1, diffDays));
+    const list = (typeof SUNNAH_DATA !== "undefined" ? SUNNAH_DATA : Array.from({length:30}, (_,i)=>({t:"سنة نبوية مهجورة #" + (i+1), b:"إحياء سنن النبي ﷺ في رمضان"})));
+    box.innerHTML = list.map((item, i) => {
+      const open = i < unlockedCount;
+      return `<div class="card" style="opacity:${open?1:0.55};border:1px solid ${open?"#ffd54f":"var(--border)"};">
+        <b>${open ? "🌟" : "🔒"} اليوم ${i+1}: ${open ? item.t : "مغلق حتى يوم " + (8+i) + "/2"}</b>
+        <small>${open ? item.b : "تُفتح تلقائياً في موعدها من رمضان"}</small>
+      </div>`;
+    }).join("");
+  } else {
+    const daysLeft = Math.ceil((ramadanStart - now) / (1000 * 60 * 60 * 24));
+    box.innerHTML = `<div style="background:linear-gradient(135deg,#004d40,#00695c);color:#fff;padding:24px;border-radius:18px;text-align:center;margin:10px;">
+      <div style="font-size:44px;">🔒🌙</div>
+      <h3 style="color:#ffd54f;margin:8px 0;">30 سنة مهجورة</h3>
+      <p>هذا القسم مغلق حالياً وسيبدأ فتح سنة جديدة كل يوم تلقائياً ابتداءً من <b>أول يوم رمضان (8/2)</b></p>
+      <div style="background:rgba(0,0,0,0.3);padding:10px;border-radius:12px;font-weight:bold;color:#ffd54f;">متبقي ${daysLeft} يوم على الافتتاح</div>
+    </div>`;
+  }
+}
+
+
 function updateNextPrayer(t) {
   const list = [{n:"الفجر",v:t.Fajr},{n:"الظهر",v:t.Dhuhr},{n:"العصر",v:t.Asr},{n:"المغرب",v:t.Maghrib},{n:"العشاء",v:t.Isha}];
   const now = new Date();
