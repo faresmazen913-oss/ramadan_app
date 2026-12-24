@@ -58,10 +58,7 @@ async function renderPointsPage() {
     if (data) { const list = Object.values(data).filter(u => u && u.name); if (list.length > 0) users = list; }
   } catch (_) {}
   if (!users.find(u => u.uid === "DEV_FARES")) users.push({ uid: "DEV_FARES", name: "فارس (مطور التطبيق)", pts: 10000, avatar: isDev() ? uavatar : "", dev: true });
-  const bots = [["أحمد", 450], ["سارة", 380], ["عمر", 320], ["مريم", 290], ["يوسف", 250], ["نور", 210], ["خالد", 180], ["فاطمة", 150], ["علي", 120]];
-  let bi = 0;
-  while (users.length < 10 && bi < bots.length) {
-    users.push({ uid: "BOT_" + bi, name: bots[bi][0], pts: bots[bi][1], avatar: "", dev: false });
+  while (users.length < 10) { users.push({ uid: "EMPTY_" + users.length, name: "مركز متاح", pts: 0, avatar: "", dev: false }); });
     bi++;
   }
   users.sort((a, b) => (b.pts || 0) - (a.pts || 0));
