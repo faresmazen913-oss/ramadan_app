@@ -39,21 +39,8 @@ function handleAvatarUpload(e) {
   const f = e.target.files[0]; if (!f) return;
   const r = new FileReader();
   r.onload = async ev => {
-    const img = new Image();
-    img.onload = async () => {
-      const max = 1280;
-      const scale = Math.min(1, max / Math.max(img.width, img.height));
-      const c = document.createElement("canvas");
-      c.width = Math.round(img.width * scale);
-      c.height = Math.round(img.height * scale);
-      const ctx = c.getContext("2d");
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = "high";
-      ctx.drawImage(img, 0, 0, c.width, c.height);
-      localStorage.setItem("user_avatar", scale === 1 ? ev.target.result : c.toDataURL("image/jpeg", 0.98));
-      await syncScore(); renderPointsPage();
-    };
-    img.src = ev.target.result;
+    try { localStorage.setItem("user_avatar", ev.target.result); } catch(_) { alert("الصورة كبيرة جداً"); return; }
+    await syncScore(); renderPointsPage();
   };
   r.readAsDataURL(f);
 }
