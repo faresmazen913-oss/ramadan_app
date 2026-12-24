@@ -10,17 +10,13 @@ function getMyCode() {
 }
 function verifyDev() {
   if (prompt("أدخل الرمز السري للمطور:") === "2026") {
-    localStorage.setItem("is_dev", "1");
-    localStorage.setItem("user_name", "فارس");
-    localStorage.setItem("rafeeq_pts", "10000");
+    localStorage.setItem("is_dev", "1"); localStorage.setItem("user_name", "فارس"); localStorage.setItem("rafeeq_pts", "10000");
     syncScore(); renderPointsPage(); alert("👑 تم تفعيل حساب المطور بـ 10,000 نقطة!");
   }
 }
 function changePts(amount) {
-  let p = Math.max(0, getPts() + amount);
-  localStorage.setItem("rafeeq_pts", p);
-  const badge = document.getElementById("top-pts-badge");
-  if (badge) badge.innerText = p;
+  let p = Math.max(0, getPts() + amount); localStorage.setItem("rafeeq_pts", p);
+  const b = document.getElementById("top-pts-badge"); if (b) b.innerText = p;
   if (getUserName()) syncScore();
 }
 function handleAvatarUpload(e) {
@@ -40,10 +36,11 @@ function handleAvatarUpload(e) {
 }
 async function syncScore() {
   const name = getUserName(); if (!name) return;
+  const uid = isDev() ? "DEV_FARES" : getMyCode();
   try {
-    await fetch(`${DB_URL}/users/${isDev() ? "DEV_FARES" : getMyCode()}.json`, {
+    await fetch(`${DB_URL}/users/${uid}.json`, {
       method: "PUT", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ uid: isDev() ? "DEV_FARES" : getMyCode(), name: name, pts: getPts(), avatar: getUserAvatar(), dev: isDev() })
+      body: JSON.stringify({ uid: uid, name: name, pts: getPts(), avatar: getUserAvatar(), dev: isDev() })
     });
   } catch (_) {}
 }
@@ -53,14 +50,14 @@ function setUserName() {
 }
 async function renderPointsPage() {
   const box = document.getElementById("points-content"); if (!box) return;
-  const uname = getUserName(); const uavatar = getUserAvatar();
+  const uname = getUserName(), uavatar = getUserAvatar();
   let users = [{ uid: "DEV_FARES", name: "فارس (مطور التطبيق)", pts: 10000, avatar: isDev() ? uavatar : "", dev: true }];
   try {
     const res = await fetch(`${DB_URL}/users.json`);
     const data = await res.json();
     if (data) {
-      const cloudList = Object.values(data).filter(u => u && u.name);
-      if (cloudList.length > 0) users = cloudList;
+      const list = Object.values(data).filter(u => u && u.name);
+      if (list.length > 0) users = list;
     }
   } catch (_) {}
   if (!users.find(u => u.uid === "DEV_FARES")) {
@@ -69,58 +66,25 @@ async function renderPointsPage() {
   users.sort((a, b) => (b.pts || 0) - (a.pts || 0));
 
   const podium = users.slice(0, 3).map((u, i) => {
-    const medals = ["🥇 الأول", "🥈 الثاني", "🥉 الثالث"];
-    const colors = ["#ffd54f", "#e0e0e0", "#cd7f32"];
-    const av = u.avatar ? `<img src="${u.avatar}" style="width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid ${colors[i]};">` : `<div style="width:54px;height:54px;border-radius:50%;background:#004d40;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;margin:auto;border:2px solid ${colors[i]};">${u.name[0]}</div>`;
-    return `<div style="flex:1;background:rgba(0,137,123,0.15);border:1px solid ${colors[i]};border-radius:14px;padding:10px 4px;text-align:center;">
-      ${av}<div style="font-size:11px;font-weight:900;color:${colors[i]};margin-top:4px;">${medals[i]}</div>
-      <div style="font-size:12px;font-weight:800;margin:2px 0;">${u.name} ${u.dev?'👑':''}</div>
-      <div style="font-size:11px;background:#00897b;color:#fff;border-radius:8px;padding:2px 6px;display:inline-block;">${u.pts} نقطة</div>
-    </div>`;
+    const m = ["🥇 الأول", "🥈 الثاني", "🥉 الثالث"][i], c = ["#ffd54f", "#e0e0e0", "#cd7f32"][i];
+    const av = u.avatar ? `<img src="${u.avatar}" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid ${c};">` : `<div style="width:52px;height:52px;border-radius:50%;background:#004d40;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;margin:auto;border:2px solid ${c};">${u.name[0]}</div>`;
+    return `<div style="flex:1;background:rgba(0,137,123,0.15);border:1px solid ${c};border-radius:14px;padding:8px 4px;text-align:center;">${av}<div style="font-size:11px;font-weight:900;color:${c};margin-top:4px;">${m}</div><div style="font-size:12px;font-weight:800;margin:2px 0;">${u.name} ${u.dev?'👑':''}</div><div style="font-size:11px;background:#00897b;color:#fff;border-radius:8px;padding:2px 6px;display:inline-block;">${u.pts} نقطة</div></div>`;
   }).join("");
 
-  const rest = users.slice(3, 25).map((u, i) => `
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;margin:6px 0;border-radius:12px;background:var(--card);border:1px solid var(--border);">
-      <div style="display:flex;align-items:center;gap:8px;">
-        <b>#${i+4}</b>
-        ${u.avatar ? `<img src="${u.avatar}" style="width:34px;height:34px;border-radius:50%;object-fit:cover;">` : ""}
-        <span><b>${u.name}</b> ${u.dev?'👑':''}</span>
-      </div>
-      <span style="background:#00897b;color:#fff;padding:4px 10px;border-radius:10px;font-weight:bold;">${u.pts}</span>
-    </div>`).join("");
+  const rest = users.slice(3, 25).map((u, i) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px;margin:6px 0;border-radius:12px;background:var(--card);border:1px solid var(--border);"><div style="display:flex;align-items:center;gap:8px;"><b>#${i+4}</b>${u.avatar?`<img src="${u.avatar}" style="width:32px;height:32px;border-radius:50%;object-fit:cover;">`:""}<span><b>${u.name}</b> ${u.dev?'👑':''}</span></div><span style="background:#00897b;color:#fff;padding:4px 10px;border-radius:10px;font-weight:bold;">${u.pts}</span></div>`).join("");
 
-  box.innerHTML = `
-    <div style="background:linear-gradient(135deg,#00695c,#004d40);color:#fff;padding:16px;border-radius:18px;text-align:center;">
-      <div style="display:flex;justify-content:space-between;">
-        <label style="background:rgba(255,255,255,0.2);padding:5px 10px;border-radius:8px;font-size:12px;cursor:pointer;">📷 صورتك<input type="file" accept="image/*" onchange="handleAvatarUpload(event)" style="display:none;"></label>
-        <button onclick="verifyDev()" style="background:rgba(255,255,255,0.2);color:#ffd54f;border:none;padding:5px 10px;border-radius:8px;">👑</button>
-      </div>
-      ${uavatar ? `<img src="${uavatar}" style="width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid #ffd54f;margin-top:6px;">` : ""}
-      <h2 style="color:#ffd54f;margin:6px 0;">${getPts()} نقطة</h2>
-      ${uname ? `<p style="margin:4px 0;">مرحباً <b>${uname}</b> ${isDev()?'👑 (مطور التطبيق)':''}</p>` : `<div style="margin-top:8px;display:flex;gap:6px;"><input id="uname-inp" placeholder="اكتب اسمك..." style="flex:1;padding:8px;border-radius:8px;border:none;"><button onclick="setUserName()" style="background:#ffd54f;border:none;padding:8px 14px;border-radius:8px;font-weight:bold;">حفظ</button></div>`}
-    </div>
-    <h3 style="margin:14px 0 8px;">🏆 منصة التتويج والمراكز</h3>
-    <div style="display:flex;gap:6px;margin-bottom:12px;">${podium}</div>
-    ${rest}`;
+  box.innerHTML = `<div style="background:linear-gradient(135deg,#00695c,#004d40);color:#fff;padding:16px;border-radius:18px;text-align:center;"><div style="display:flex;justify-content:space-between;"><label style="background:rgba(255,255,255,0.2);padding:5px 10px;border-radius:8px;font-size:12px;cursor:pointer;">📷 صورتك<input type="file" accept="image/*" onchange="handleAvatarUpload(event)" style="display:none;"></label><button onclick="verifyDev()" style="background:rgba(255,255,255,0.2);color:#ffd54f;border:none;padding:5px 10px;border-radius:8px;">👑</button></div>${uavatar?`<img src="${uavatar}" style="width:66px;height:66px;border-radius:50%;object-fit:cover;border:3px solid #ffd54f;margin-top:6px;">`:""}<h2 style="color:#ffd54f;margin:6px 0;">${getPts()} نقطة</h2>${uname?`<p style="margin:4px 0;">مرحباً <b>${uname}</b> ${isDev()?'👑 (مطور التطبيق)':''}</p>`:`<div style="margin-top:8px;display:flex;gap:6px;"><input id="uname-inp" placeholder="اكتب اسمك..." style="flex:1;padding:8px;border-radius:8px;border:none;"><button onclick="setUserName()" style="background:#ffd54f;border:none;padding:8px 14px;border-radius:8px;font-weight:bold;">حفظ</button></div>`}</div><h3 style="margin:14px 0 8px;">🏆 منصة التتويج والمراكز</h3><div style="display:flex;gap:6px;margin-bottom:12px;">${podium}</div>${rest}`;
 }
-window.addEventListener("DOMContentLoaded", renderPointsPage);
-if (document.readyState !== "loading") renderPointsPage();
-
-
 setInterval(() => {
-  const now = new Date();
-  const ramadanStart = new Date(2027, 1, 8);
-  if (now < ramadanStart) {
-    const daysLeft = Math.ceil((ramadanStart - now) / (1000 * 60 * 60 * 24));
+  const now = new Date(), start = new Date(2027, 1, 8);
+  if (now < start) {
+    const left = Math.ceil((start - now) / 86400000);
     document.querySelectorAll("div, section").forEach(el => {
       if (el.id !== "ramadan-lock-box" && el.innerText && el.innerText.includes("اليوم 1") && el.innerText.includes("سنة")) {
-        el.innerHTML = `<div id="ramadan-lock-box" style="background:linear-gradient(135deg,#004d40,#00695c);color:#fff;padding:24px;border-radius:18px;text-align:center;margin:10px;">
-          <div style="font-size:44px;">🔒🌙</div>
-          <h3 style="color:#ffd54f;margin:8px 0;">30 سنة مهجورة</h3>
-          <p>مغلق حالياً وسيفتح تلقائياً ابتداءً من <b>أول يوم رمضان (8/2)</b></p>
-          <div style="background:rgba(0,0,0,0.3);padding:10px;border-radius:12px;font-weight:bold;color:#ffd54f;">متبقي ${daysLeft} يوم على الافتتاح</div>
-        </div>`;
+        el.innerHTML = `<div id="ramadan-lock-box" style="background:linear-gradient(135deg,#004d40,#00695c);color:#fff;padding:22px;border-radius:18px;text-align:center;margin:10px;"><div style="font-size:40px;">🔒🌙</div><h3 style="color:#ffd54f;margin:6px 0;">30 سنة مهجورة</h3><p>مغلق حالياً وسيفتح تلقائياً ابتداءً من <b>أول يوم رمضان (8/2)</b></p><div style="background:rgba(0,0,0,0.3);padding:8px;border-radius:10px;font-weight:bold;color:#ffd54f;">متبقي ${left} يوم على الافتتاح</div></div>`;
       }
     });
   }
 }, 500);
+window.addEventListener("DOMContentLoaded", renderPointsPage);
+if (document.readyState !== "loading") renderPointsPage();
