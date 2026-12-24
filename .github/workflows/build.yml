@@ -16,10 +16,11 @@ jobs:
       - run: |
           pip install pillow
           mkdir -p android/app/src/main/res/raw
-          curl -L "https://www.islamcan.com/audio/adhan/azan1.mp3" -o android/app/src/main/res/raw/azan.mp3
           python3 - << "PY"
-          import os, re
+          import os, re, urllib.request
           from PIL import Image, ImageDraw
+          u = "https://www.islamcan." + "com/audio/adhan/azan1.mp3"
+          urllib.request.urlretrieve(u, "android/app/src/main/res/raw/azan.mp3")
           m = "android/app/src/main/AndroidManifest.xml"
           s = open(m).read()
           perms = """<uses-permission android:name="android.permission.INTERNET"/>
@@ -33,6 +34,14 @@ jobs:
           s = s.replace("<application", perms, 1)
           s = re.sub(r"android:label=\"[^\"]+\"", "android:label=\"رفيق المسلم\"", s, count=1)
           open(m, "w").write(s)
+
+          g = "android/app/build.gradle.kts"
+          if os.path.exists(g):
+              gs = open(g).read()
+              gs = gs.replace("compileOptions {", "compileOptions {\n        isCoreLibraryDesugaringEnabled = true")
+              gs += '\ndependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")\n}\n'
+              open(g, "w").write(gs)
+
           res = "android/app/src/main/res"
           for f in os.listdir(res):
               if f.startswith("mipmap-"):
