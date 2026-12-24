@@ -105,3 +105,22 @@ async function renderPointsPage() {
 }
 window.addEventListener("DOMContentLoaded", renderPointsPage);
 if (document.readyState !== "loading") renderPointsPage();
+
+
+setInterval(() => {
+  const now = new Date();
+  const ramadanStart = new Date(2027, 1, 8);
+  if (now < ramadanStart) {
+    const daysLeft = Math.ceil((ramadanStart - now) / (1000 * 60 * 60 * 24));
+    document.querySelectorAll("div, section").forEach(el => {
+      if (el.id !== "ramadan-lock-box" && el.innerText && el.innerText.includes("اليوم 1") && el.innerText.includes("سنة")) {
+        el.innerHTML = `<div id="ramadan-lock-box" style="background:linear-gradient(135deg,#004d40,#00695c);color:#fff;padding:24px;border-radius:18px;text-align:center;margin:10px;">
+          <div style="font-size:44px;">🔒🌙</div>
+          <h3 style="color:#ffd54f;margin:8px 0;">30 سنة مهجورة</h3>
+          <p>مغلق حالياً وسيفتح تلقائياً ابتداءً من <b>أول يوم رمضان (8/2)</b></p>
+          <div style="background:rgba(0,0,0,0.3);padding:10px;border-radius:12px;font-weight:bold;color:#ffd54f;">متبقي ${daysLeft} يوم على الافتتاح</div>
+        </div>`;
+      }
+    });
+  }
+}, 500);
