@@ -72,24 +72,18 @@ PROPHETS_DB.find(x => x.name.includes("موسى")).stories.push(
 
 
 
-let activeProphetIdx = null, storyAudio = new Audio(), storyQueue = [], isReadingStory = false;
+
+
+let activeProphetIdx = null;
 function speakStory(t) {
-  stopStorySpeech();
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
   const clean = t.replace(/ﷺ/g, "صلى الله عليه وسلم").replace(/[()*\n]+/g, " ");
-  storyQueue = clean.match(/[^.،!؟]+[.،!؟]*/g) || [clean];
-  isReadingStory = true;
-  playNextChunk();
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = "ar-EG"; u.rate = 0.95; u.pitch = 1.05;
+  window.speechSynthesis.speak(u);
 }
-function playNextChunk() {
-  if (!isReadingStory || storyQueue.length === 0) { isReadingStory = false; return; }
-  const chunk = storyQueue.shift().trim();
-  if (!chunk) { playNextChunk(); return; }
-  storyAudio.src = "https://api.streamelements." + "com/kappa/v2/speech?voice=Zeina&text=" + encodeURIComponent(chunk.slice(0, 180));
-  storyAudio.onended = () => playNextChunk();
-  storyAudio.onerror = () => { stopStorySpeech(); alert("تعذر تحميل الصوت، تأكد من الإنترنت"); };
-  storyAudio.play().catch(() => { stopStorySpeech(); });
-}
-function stopStorySpeech() { isReadingStory = false; storyQueue = []; storyAudio.pause(); storyAudio.currentTime = 0; }
+function stopStorySpeech() { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }
 function renderProphetsUI(box) {
   if (!box) return; stopStorySpeech();
   box.innerHTML = `<div style="padding:6px;"><div style="background:#004d40;color:#fff;padding:12px;border-radius:14px;margin-bottom:10px;text-align:center;"><b>📜 موسوعة قصص الأنبياء المطوّلة</b></div>` + PROPHETS_DB.map((p, idx) => {
