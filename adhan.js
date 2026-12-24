@@ -1,3 +1,20 @@
+
+function playBuiltInAdhan() {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const notes = [329.63, 392.00, 440.00, 392.00, 329.63, 293.66, 329.63];
+  notes.forEach((freq, i) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.55);
+    gain.gain.setValueAtTime(0.25, ctx.currentTime + i * 0.55);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (i + 1) * 0.55);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(ctx.currentTime + i * 0.55);
+    osc.stop(ctx.currentTime + (i + 1) * 0.55);
+  });
+}
+
 let timings = null, lastP = "", azanPlaying = false;
 const azanAudio = new Audio("https://www.mp3quran.net/api/azan/makkah.mp3");
 
@@ -32,7 +49,7 @@ function drawAdhan(loc) {
       </select>
     </div>
     ${rows}
-    <audio id="real-azan-player" controls src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9b/Adhan_Makkah.ogg/Adhan_Makkah.ogg.mp3" style="width:100%;margin-top:10px;border-radius:12px;"></audio>`;
+    <button onclick="playBuiltInAdhan()" style="width:100%;margin-top:10px;padding:12px;background:linear-gradient(135deg,#ffd54f,#ffb300);color:#000;border:none;border-radius:12px;font-weight:900;font-size:15px;cursor:pointer;">🔊 تجربة تنبيه الأذان (يعمل أوفلاين 100%)</button>`;
 }
 
 async function loadCity(lbl) {
@@ -71,7 +88,7 @@ setInterval(() => {
   const n = new Date(), hm = String(n.getHours()).padStart(2, "0") + ":" + String(n.getMinutes()).padStart(2, "0");
   ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"].forEach(k => {
     if ((timings[k] || "").slice(0, 5) === hm && lastP !== k + hm) {
-      lastP = k + hm; azanAudio.currentTime = 0; azanAudio.play().catch(() => {});
+      lastP = k + hm; azanAudio.currentTime = 0; playBuiltInAdhan();
     }
   });
 }, 1000);
