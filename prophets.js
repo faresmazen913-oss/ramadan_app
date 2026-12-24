@@ -72,27 +72,39 @@ PROPHETS_DB.find(x => x.name.includes("موسى")).stories.push(
 
 let activeProphetIdx = null;
 let storyAudio = new Audio();
-const BASE_MP3 = "https://server8.mp3quran." + "net/afs/";
-const STORY_MP3 = {
-  "آدم": BASE_MP3 + "002.mp3",
-  "نوح": BASE_MP3 + "071.mp3",
-  "إبراهيم": BASE_MP3 + "014.mp3",
-  "يوسف": BASE_MP3 + "012.mp3",
-  "موسى": BASE_MP3 + "028.mp3",
-  "محمد": BASE_MP3 + "047.mp3"
-};
+let storyQueue = [], isReadingStory = false;
+
 function speakStory(t) {
-  storyAudio.pause();
-  const key = Object.keys(STORY_MP3).find(k => t.includes(k)) || "يوسف";
-  storyAudio.src = STORY_MP3[key];
-  storyAudio.play().catch(() => alert("تأكد من الاتصال بالإنترنت لتشغيل الصوت"));
+  stopStorySpeech();
+  const clean = t.replace(/ﷺ/g, "صلى الله عليه وسلم").replace(/[()*
+]+/g, " ");
+  storyQueue = clean.match(/[^.،!؟]+[.،!؟]*/g) || [clean];
+  isReadingStory = true;
+  playNextChunk();
 }
-function stopStorySpeech() { storyAudio.pause(); storyAudio.currentTime = 0; }
+
+function playNextChunk() {
+  if (!isReadingStory || storyQueue.length === 0) { isReadingStory = false; return; }
+  const chunk = storyQueue.shift().trim();
+  if (!chunk) { playNextChunk(); return; }
+  const url = "https://translate.google." + "com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q=" + encodeURIComponent(chunk.slice(0, 180));
+  storyAudio.src = url;
+  storyAudio.onended = () => playNextChunk();
+  storyAudio.onerror = () => playNextChunk();
+  storyAudio.play().catch(() => alert("تأكد من الاتصال بالإنترنت لتشغيل القارئ"));
+}
+
+function stopStorySpeech() {
+  isReadingStory = false;
+  storyQueue = [];
+  storyAudio.pause();
+  storyAudio.currentTime = 0;
+}
 function renderProphetsUI(box) {
   if (!box) return; stopStorySpeech();
   box.innerHTML = `<div style="padding:6px;"><div style="background:#004d40;color:#fff;padding:12px;border-radius:14px;margin-bottom:10px;text-align:center;"><b>📜 موسوعة قصص الأنبياء المطوّلة</b></div>` + PROPHETS_DB.map((p, idx) => {
     const open = activeProphetIdx === idx;
-    const sub = open ? `<div style="margin-top:8px;">` + p.stories.map((st, sIdx) => `<div style="background:rgba(0,0,0,0.08);padding:10px;border-radius:10px;margin-bottom:8px;"><b style="color:#00897b;">📖 ${st.title}</b><p style="line-height:1.85;margin:6px 0;white-space:pre-line;">${st.text}</p><button onclick="event.stopPropagation();speakStory(PROPHETS_DB[${idx}].stories[${sIdx}].text)" style="padding:6px 12px;background:#00897b;color:#fff;border:none;border-radius:8px;font-weight:bold;">🎧 تلاوة سورة القصة</button> <button onclick="event.stopPropagation();stopStorySpeech()" style="padding:6px 10px;background:#d32f2f;color:#fff;border:none;border-radius:8px;">⏹</button></div>`).join("") + `</div>` : "";
+    const sub = open ? `<div style="margin-top:8px;">` + p.stories.map((st, sIdx) => `<div style="background:rgba(0,0,0,0.08);padding:10px;border-radius:10px;margin-bottom:8px;"><b style="color:#00897b;">📖 ${st.title}</b><p style="line-height:1.85;margin:6px 0;white-space:pre-line;">${st.text}</p><button onclick="event.stopPropagation();speakStory(PROPHETS_DB[${idx}].stories[${sIdx}].text)" style="padding:6px 12px;background:#00897b;color:#fff;border:none;border-radius:8px;font-weight:bold;">🔊 استماع للقصة</button> <button onclick="event.stopPropagation();stopStorySpeech()" style="padding:6px 10px;background:#d32f2f;color:#fff;border:none;border-radius:8px;">⏹</button></div>`).join("") + `</div>` : "";
     return `<div onclick="activeProphetIdx=(activeProphetIdx===${idx}?null:${idx});renderProphetsUI(this.parentElement.parentElement)" class="card" style="cursor:pointer;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;"><b>${p.icon} ${p.name}</b><span style="background:#00897b;color:#fff;padding:2px 8px;border-radius:8px;font-size:12px;">${p.stories.length} قصة</span></div>${sub}</div>`;
   }).join("") + `<div style="height:80px;"></div></div>`;
 }
