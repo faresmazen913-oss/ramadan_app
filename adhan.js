@@ -143,10 +143,21 @@ window.addEventListener("DOMContentLoaded", () => loadCity(localStorage.getItem(
 if (document.readyState !== "loading") loadCity(localStorage.getItem("saved_city_lbl") || "مصر - طنطا");
 
 
+
+
 setInterval(() => {
   const b = document.getElementById("smart-adhan-box");
   if (!b) return;
   const activeBtn = document.querySelector("nav button.active");
-  const isHome = !activeBtn || activeBtn.innerText.includes("الرئيسية");
-  b.style.display = isHome ? "block" : "none";
+  const isPrayersTab = activeBtn && activeBtn.innerText.includes("المواقيت");
+  if (isPrayersTab) {
+    const pSec = document.getElementById("prayers") || document.querySelector(".tab-page:not([style*=\"display: none\"])");
+    if (pSec) {
+      Array.from(pSec.children).forEach(ch => { if (ch.id !== "smart-adhan-box") ch.style.display = "none"; });
+      if (b.parentElement !== pSec) pSec.prepend(b);
+    }
+    b.style.display = "block";
+  } else {
+    b.style.display = "none";
+  }
 }, 250);
