@@ -25,9 +25,11 @@ function handleAvatarUpload(e) {
   r.onload = ev => {
     const img = new Image();
     img.onload = () => {
-      const c = document.createElement("canvas"); c.width = 100; c.height = 100;
-      c.getContext("2d").drawImage(img, 0, 0, 100, 100);
-      localStorage.setItem("user_avatar", c.toDataURL("image/jpeg", 0.7));
+      const c = document.createElement("canvas"); c.width = 250; c.height = 250;
+      const min = Math.min(img.width, img.height);
+      const sx = (img.width - min) / 2, sy = (img.height - min) / 2;
+      c.getContext("2d").drawImage(img, sx, sy, min, min, 0, 0, 250, 250);
+      localStorage.setItem("user_avatar", c.toDataURL("image/jpeg", 0.92));
       syncScore(); renderPointsPage();
     };
     img.src = ev.target.result;
