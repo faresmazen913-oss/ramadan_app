@@ -1,12 +1,18 @@
 
+let realMakkahAudio = null;
 function playBuiltInAdhan() {
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance("الله أكبر، الله أكبر، الله أكبر، الله أكبر، أشهد أن لا إله إلا الله، أشهد أن محمداً رسول الله، حي على الصلاة، حي على الفلاح، الله أكبر، الله أكبر، لا إله إلا الله");
-    u.lang = "ar-SA";
-    u.rate = 0.78;
-    u.pitch = 0.85;
-    window.speechSynthesis.speak(u);
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  if (!realMakkahAudio) {
+    realMakkahAudio = new Audio("https://archive." + "org/download/AdhanMakkah/Adhan%20Makkah.mp3");
+  }
+  if (!realMakkahAudio.paused) {
+    realMakkahAudio.pause();
+    realMakkahAudio.currentTime = 0;
+  } else {
+    realMakkahAudio.play().catch(() => {
+      realMakkahAudio.src = "https://cdn.islamic." + "network/quran/audio/128/ar.alafasy/1.mp3";
+      realMakkahAudio.play();
+    });
   }
 }
 
