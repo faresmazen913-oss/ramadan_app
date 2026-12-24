@@ -63,12 +63,18 @@ async function renderPointsPage() {
   if (!users.find(u => u.uid === "DEV_FARES")) {
     users.push({ uid: "DEV_FARES", name: "فارس (مطور التطبيق)", pts: 10000, avatar: isDev() ? uavatar : "", dev: true });
   }
+  while (users.length < 3) {
+    users.push({ uid: "BOT_" + users.length, name: users.length === 1 ? "أحمد (متسابق)" : "سارة (متسابقة)", pts: users.length === 1 ? 450 : 210, avatar: "", dev: false });
+  }
   users.sort((a, b) => (b.pts || 0) - (a.pts || 0));
-
-  const podium = users.slice(0, 3).map((u, i) => {
+  const order = [users[1], users[0], users[2]];
+  const podium = order.map((u, idx) => {
+    const i = idx === 1 ? 0 : (idx === 0 ? 1 : 2);
+    const hPad = idx === 1 ? "18px 4px" : "8px 4px";
+    const mt = idx === 1 ? "0px" : "18px";
     const m = ["🥇 الأول", "🥈 الثاني", "🥉 الثالث"][i], c = ["#ffd54f", "#e0e0e0", "#cd7f32"][i];
     const av = u.avatar ? `<img src="${u.avatar}" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid ${c};">` : `<div style="width:52px;height:52px;border-radius:50%;background:#004d40;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;margin:auto;border:2px solid ${c};">${u.name[0]}</div>`;
-    return `<div style="flex:1;background:rgba(0,137,123,0.15);border:1px solid ${c};border-radius:14px;padding:8px 4px;text-align:center;">${av}<div style="font-size:11px;font-weight:900;color:${c};margin-top:4px;">${m}</div><div style="font-size:12px;font-weight:800;margin:2px 0;">${u.name} ${u.dev?'👑':''}</div><div style="font-size:11px;background:#00897b;color:#fff;border-radius:8px;padding:2px 6px;display:inline-block;">${u.pts} نقطة</div></div>`;
+    return `<div style="flex:1;background:rgba(0,137,123,0.15);border:1px solid ${c};border-radius:14px;padding:${hPad};margin-top:${mt};text-align:center;box-shadow:0 4px 12px rgba(0,0,0,0.2);">${av}<div style="font-size:11px;font-weight:900;color:${c};margin-top:4px;">${m}</div><div style="font-size:12px;font-weight:800;margin:2px 0;">${u.name} ${u.dev?'👑':''}</div><div style="font-size:11px;background:#00897b;color:#fff;border-radius:8px;padding:2px 6px;display:inline-block;">${u.pts} نقطة</div></div>`;
   }).join("");
 
   const rest = users.slice(3, 25).map((u, i) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px;margin:6px 0;border-radius:12px;background:var(--card);border:1px solid var(--border);"><div style="display:flex;align-items:center;gap:8px;"><b>#${i+4}</b>${u.avatar?`<img src="${u.avatar}" style="width:32px;height:32px;border-radius:50%;object-fit:cover;">`:""}<span><b>${u.name}</b> ${u.dev?'👑':''}</span></div><span style="background:#00897b;color:#fff;padding:4px 10px;border-radius:10px;font-weight:bold;">${u.pts}</span></div>`).join("");
