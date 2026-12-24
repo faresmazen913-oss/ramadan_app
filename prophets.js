@@ -84,10 +84,10 @@ function playNextChunk() {
   if (!isReadingStory || storyQueue.length === 0) { isReadingStory = false; return; }
   const chunk = storyQueue.shift().trim();
   if (!chunk) { playNextChunk(); return; }
-  storyAudio.src = "https://translate.google." + "com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q=" + encodeURIComponent(chunk.slice(0, 180));
+  storyAudio.src = "https://api.streamelements." + "com/kappa/v2/speech?voice=Zeina&text=" + encodeURIComponent(chunk.slice(0, 180));
   storyAudio.onended = () => playNextChunk();
-  storyAudio.onerror = () => playNextChunk();
-  storyAudio.play().catch(() => alert("تأكد من الاتصال بالإنترنت"));
+  storyAudio.onerror = () => { stopStorySpeech(); alert("تعذر تحميل الصوت، تأكد من الإنترنت"); };
+  storyAudio.play().catch(() => { stopStorySpeech(); });
 }
 function stopStorySpeech() { isReadingStory = false; storyQueue = []; storyAudio.pause(); storyAudio.currentTime = 0; }
 function renderProphetsUI(box) {
