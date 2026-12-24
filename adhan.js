@@ -3,14 +3,14 @@ let realMakkahAudio = null;
 function playBuiltInAdhan() {
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   if (!realMakkahAudio) {
-    realMakkahAudio = new Audio("https://archive." + "org/download/AdhanMakkah/Adhan%20Makkah.mp3");
+    realMakkahAudio = new Audio("https://raw.githubusercontent.com/islamic-network/cdn/master/adhan/azan-makkah.mp3");
   }
   if (!realMakkahAudio.paused) {
     realMakkahAudio.pause();
     realMakkahAudio.currentTime = 0;
   } else {
     realMakkahAudio.play().catch(() => {
-      realMakkahAudio.src = "https://cdn.islamic." + "network/quran/audio/128/ar.alafasy/1.mp3";
+      realMakkahAudio.src = "https://raw.githubusercontent.com/islamic-network/cdn/master/adhan/azan-makkah.mp3";
       realMakkahAudio.play();
     });
   }
