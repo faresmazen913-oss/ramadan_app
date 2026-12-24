@@ -1,3 +1,10 @@
+function fmt12(t) {
+  const [hStr, mStr] = t.split(" ")[0].split(":");
+  let h = parseInt(hStr, 10);
+  const ampm = h >= 12 ? "م" : "ص";
+  h = h % 12 || 12;
+  return String(h).padStart(2, "0") + ":" + mStr + " " + ampm;
+}
 
 function sendTimingsToNative(t) {
   try {
@@ -77,7 +84,7 @@ function drawAdhan(loc) {
   }
   const opts = Object.keys(CITIES).map(k => `<option ${k===loc?"selected":""}>${k}</option>`).join("");
   const rows = timings ? [["الفجر","Fajr"],["الظهر","Dhuhr"],["العصر","Asr"],["المغرب","Maghrib"],["العشاء","Isha"]].map(([n,k]) =>
-    `<div style="display:flex;justify-content:space-between;padding:6px 12px;background:rgba(255,255,255,0.1);border-radius:8px;margin:4px 0;"><b>${n}</b><span style="color:#ffd54f;font-weight:bold;">${timings[k].split(" ")[0]}</span></div>`
+    `<div style="display:flex;justify-content:space-between;padding:6px 12px;background:rgba(255,255,255,0.1);border-radius:8px;margin:4px 0;"><b>${n}</b><span style="color:#ffd54f;font-weight:bold;">${fmt12(timings[k])}</span></div>`
   ).join("") : "<small>⏳ جاري تحميل المواقيت...</small>";
 
   b.innerHTML = `<div style="background:#004d40;color:#fff;padding:14px;border-radius:16px;margin:10px;box-shadow:0 4px 12px rgba(0,0,0,0.2);">
