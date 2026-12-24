@@ -52,7 +52,16 @@ function playSound(prayerName) {
   if (prayerName) alert("🕌 حان الآن موعد أذان " + prayerName);
 }
 
+function hideOldStaticCard() {
+  document.querySelectorAll(".card, div").forEach(el => {
+    if (el.children.length <= 3 && el.innerText && el.innerText.includes("الصلاة القادمة (طنطا)")) {
+      el.style.display = "none";
+    }
+  });
+}
+
 function drawAdhan(loc) {
+  hideOldStaticCard();
   let b = document.getElementById("smart-adhan-box") || document.createElement("div");
   b.id = "smart-adhan-box";
   if (!b.parentElement) {
@@ -67,14 +76,14 @@ function drawAdhan(loc) {
   b.innerHTML = `<div style="background:#004d40;color:#fff;padding:14px;border-radius:16px;margin:10px;box-shadow:0 4px 12px rgba(0,0,0,0.2);">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
       <b>🕌 مواقيت الأذان (${loc})</b>
-      <small style="color:#a5d6a7;">${audioUnlocked ? "🔔 الأذان مفعّل" : "👆 المس الشاشة لتفعيل الأذان"}</small>
+      <small style="color:#a5d6a7;">${audioUnlocked ? "🔔 الأذان مفعّل" : "👆 المس الشاشة لتفعيله"}</small>
     </div>
     <div style="display:flex;gap:5px;margin:6px 0;">
       <button onclick="loadGPS()" style="padding:8px 12px;background:#ffd54f;color:#000;border:none;border-radius:8px;font-weight:bold;">📍 GPS</button>
       <select onchange="loadCity(this.value)" style="flex:1;padding:8px;border-radius:8px;">${opts}</select>
     </div>
     <div style="display:flex;gap:5px;margin:6px 0;">
-      <input id="custom-city-inp" placeholder="أو اكتب أي مدينة بالعالم (مثل: Tanta أو London)..." style="flex:1;padding:7px 10px;border-radius:8px;border:none;font-size:12px;">
+      <input id="custom-city-inp" placeholder="أو اكتب أي مدينة (مثل: Mansoura أو Paris)..." style="flex:1;padding:7px 10px;border-radius:8px;border:none;font-size:12px;">
       <button onclick="searchCustomCity()" style="padding:7px 12px;background:#00897b;color:#fff;border:none;border-radius:8px;font-weight:bold;font-size:12px;">بحث</button>
     </div>
     ${rows}
