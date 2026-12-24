@@ -40,12 +40,15 @@ function handleAvatarUpload(e) {
   const r = new FileReader();
   r.onload = ev => {
     const img = new Image();
-    img.onload = () => {
-      const c = document.createElement("canvas"); c.width = 300; c.height = 300;
-      const m = Math.min(img.width, img.height);
-      c.getContext("2d").drawImage(img, (img.width - m)/2, (img.height - m)/2, m, m, 0, 0, 300, 300);
-      localStorage.setItem("user_avatar", c.toDataURL("image/jpeg", 0.95));
-      syncScore(); renderPointsPage();
+    img.onload = async () => {
+      const max = 650;
+      const scale = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * scale);
+      c.height = Math.round(img.height * scale);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      localStorage.setItem("user_avatar", c.toDataURL("image/jpeg", 0.94));
+      await syncScore(); renderPointsPage();
     };
     img.src = ev.target.result;
   };
