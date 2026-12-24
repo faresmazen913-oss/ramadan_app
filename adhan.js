@@ -1,6 +1,15 @@
 
+function triggerNativeTestIn5Sec() {
+  const d = new Date(Date.now() + 6000);
+  const hm = String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+  if (window.AdhanChannel) {
+    window.AdhanChannel.postMessage(JSON.stringify({ Fajr: hm }));
+  }
+}
+
+
 let realMakkahAudio = null;
-function playBuiltInAdhan() {
+function triggerNativeTestIn5Sec() {
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   if (!realMakkahAudio) {
     realMakkahAudio = new Audio("https://raw.githubusercontent.com/islamic-network/cdn/master/adhan/azan-makkah.mp3");
@@ -50,7 +59,7 @@ function drawAdhan(loc) {
       </select>
     </div>
     ${rows}
-    <button onclick="playBuiltInAdhan()" style="width:100%;margin-top:10px;padding:12px;background:linear-gradient(135deg,#ffd54f,#ffb300);color:#000;border:none;border-radius:12px;font-weight:900;font-size:15px;cursor:pointer;">🔊 تجربة تنبيه الأذان (يعمل أوفلاين 100%)</button>`;
+    <button onclick="triggerNativeTestIn5Sec()" style="width:100%;margin-top:10px;padding:12px;background:linear-gradient(135deg,#ffd54f,#ffb300);color:#000;border:none;border-radius:12px;font-weight:900;font-size:15px;cursor:pointer;">🔊 تجربة تنبيه الأذان (يعمل أوفلاين 100%)</button>`;
 }
 
 async function loadCity(lbl) {
@@ -89,7 +98,7 @@ setInterval(() => {
   const n = new Date(), hm = String(n.getHours()).padStart(2, "0") + ":" + String(n.getMinutes()).padStart(2, "0");
   ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"].forEach(k => {
     if ((timings[k] || "").slice(0, 5) === hm && lastP !== k + hm) {
-      lastP = k + hm; azanAudio.currentTime = 0; playBuiltInAdhan();
+      lastP = k + hm; azanAudio.currentTime = 0; triggerNativeTestIn5Sec();
     }
   });
 }, 1000);

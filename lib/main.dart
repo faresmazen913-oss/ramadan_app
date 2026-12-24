@@ -13,6 +13,7 @@ void main() async {
   const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
   await notifPlugin.initialize(const InitializationSettings(android: androidInit));
   await notifPlugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()?.requestNotificationsPermission();
+    await fln.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()?.requestExactAlarmsPermission();
   await notifPlugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()?.requestExactAlarmsPermission();
   runApp(const MaterialApp(debugShowCheckedModeBanner: false, home: RafeeqApp()));
 }
