@@ -11,7 +11,7 @@ function fmt12(t) {
 
 function toggleAzanTest() {
   if (azanPlaying) { azanAudio.pause(); azanAudio.currentTime = 0; azanPlaying = false; }
-  else { azanAudio.load(); azanAudio.play().then(() => { azanPlaying = true; }).catch(e => { const a = new Audio("https://download.tvquran." + "com/download/Adhan/Azan_Makkah.mp3"); a.play(); }); }
+  else { azanAudio.play().then(() => { azanPlaying = true; }).catch(() => { azanAudio.src = "https://download.tvquran." + "com/download/Adhan/Azan_Makkah.mp3"; azanAudio.play(); }); }
 }
 
 function sendToPhoneAlarm(t) {
