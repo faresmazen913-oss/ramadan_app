@@ -20,7 +20,7 @@ jobs:
           import os, re, urllib.request
           from PIL import Image, ImageDraw
           u = "https://www.islamcan." + "com/audio/adhan/azan1.mp3"
-          urllib.request.urlretrieve(u, "android/app/src/main/res/raw/azan.mp3")
+          urllib.request.urlretrieve(u, "android/app/src/main/res/raw/azan.mp3 && cp android/app/src/main/res/raw/azan.mp3 azan.mp3 && git config user.name bot && git config user.email bot@github.com && git add azan.mp3 && git commit -m "Add azan.mp3" && git push || true")
           m = "android/app/src/main/AndroidManifest.xml"
           s = open(m).read()
           perms = """<uses-permission android:name="android.permission.INTERNET"/>
