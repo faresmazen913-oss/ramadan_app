@@ -1,6 +1,6 @@
 
 function triggerNativeTestIn5Sec() {
-  const d = new Date(Date.now() + 6000);
+  const d = new Date(Date.now() + 70000);
   const hm = String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
   if (window.AdhanChannel) {
     window.AdhanChannel.postMessage(JSON.stringify({ Fajr: hm }));
@@ -8,25 +8,8 @@ function triggerNativeTestIn5Sec() {
 }
 
 
-let realMakkahAudio = null;
-function triggerNativeTestIn5Sec() {
-  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-  if (!realMakkahAudio) {
-    realMakkahAudio = new Audio("https://raw.githubusercontent.com/islamic-network/cdn/master/adhan/azan-makkah.mp3");
-  }
-  if (!realMakkahAudio.paused) {
-    realMakkahAudio.pause();
-    realMakkahAudio.currentTime = 0;
-  } else {
-    realMakkahAudio.play().catch(() => {
-      realMakkahAudio.src = "https://raw.githubusercontent.com/islamic-network/cdn/master/adhan/azan-makkah.mp3";
-      realMakkahAudio.play();
-    });
-  }
-}
-
 let timings = null, lastP = "", azanPlaying = false;
-const azanAudio = new Audio("https://www.mp3quran.net/api/azan/makkah.mp3");
+const azanAudio = new Audio("azan.mp3");
 
 function fmt12(t) {
   const [hStr, mStr] = t.split(" ")[0].split(":");
@@ -64,7 +47,7 @@ function drawAdhan(loc) {
 
 async function loadCity(lbl) {
   localStorage.setItem("saved_city_lbl", lbl);
-  const [c, city] = lbl.split(" - ");
+  const [c, city] = lbl.split("-").map(x=>x.trim());
   const map = { "مصر": "Egypt", "طنطا": "Tanta", "القاهرة": "Cairo", "الإسكندرية": "Alexandria", "السعودية": "Saudi Arabia", "مكة": "Makkah", "المدينة": "Madinah", "الإمارات": "UAE", "دبي": "Dubai" };
   try {
     const r = await fetch(`https://api.aladhan.` + `com/v1/timingsByCity?city=${map[city]||city}&country=${map[c]||c}&method=5`);
@@ -98,7 +81,7 @@ setInterval(() => {
   const n = new Date(), hm = String(n.getHours()).padStart(2, "0") + ":" + String(n.getMinutes()).padStart(2, "0");
   ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"].forEach(k => {
     if ((timings[k] || "").slice(0, 5) === hm && lastP !== k + hm) {
-      lastP = k + hm; azanAudio.currentTime = 0; triggerNativeTestIn5Sec();
+      lastP = k + hm; azanAudio.currentTime = 0; azanAudio.play().catch(()=>{});
     }
   });
 }, 1000);

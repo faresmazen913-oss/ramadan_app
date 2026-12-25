@@ -9,7 +9,7 @@ final FlutterLocalNotificationsPlugin notifPlugin = FlutterLocalNotificationsPlu
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  tz.initializeTimeZones();
+  tz.initializeTimeZones(); tz.setLocalLocation(tz.getLocation('Africa/Cairo'));
   const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
   await notifPlugin.initialize(const InitializationSettings(android: androidInit));
   await notifPlugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()?.requestNotificationsPermission();
@@ -67,7 +67,7 @@ class _RafeeqAppState extends State<RafeeqApp> {
     ctrl = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..addJavaScriptChannel('AdhanChannel', onMessageReceived: (msg) => scheduleAdhanAlarms(msg.message))
-      ..loadRequest(Uri.parse('https://faresmazen913-oss.github.io/ramadan_app/?v=${DateTime.now().millisecondsSinceEpoch}'));
+      ..loadFlutterAsset('assets/www/index.html');
   }
   @override
   Widget build(BuildContext context) {

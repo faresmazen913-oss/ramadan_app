@@ -19,7 +19,7 @@ jobs:
           python3 - << "PY"
           import os, re, urllib.request
           from PIL import Image, ImageDraw
-          u = "https://www.islamcan." + "com/audio/adhan/azan1.mp3"
+          u = "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Ali_Ibn_Ahmad_Mala_HQ.mp3"
           urllib.request.urlretrieve(u, "android/app/src/main/res/raw/azan.mp3")
           m = "android/app/src/main/AndroidManifest.xml"
           s = open(m).read()
