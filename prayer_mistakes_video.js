@@ -151,3 +151,10 @@ window.PRAYER_MISTAKES = [
     }
   }, true);
 })();
+
+document.addEventListener("click", function(e) {
+  const b = e.target.closest("nav button");
+  if (b && (b.innerText || "").includes("الصلاة")) {
+    setTimeout(renderPrayerMistakesWithVideo, 250);
+  }
+}, true);
