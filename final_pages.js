@@ -66,3 +66,13 @@
 
   setTimeout(injectFinal, 300);
 })();
+
+document.addEventListener("click", function(e) {
+  const b = e.target.closest("nav button");
+  if (b && (b.innerText || "").includes("الصلاة")) {
+    setTimeout(() => {
+      const btn = Array.from(document.querySelectorAll("button")).find(x => (x.innerText || "").includes("أخطاء الصلاة"));
+      if (btn) btn.click();
+    }, 100);
+  }
+}, true);
