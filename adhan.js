@@ -115,7 +115,7 @@ setInterval(() => {
   if (isPrayers) {
     const sec = document.getElementById("prayers") || document.querySelector(".tab-page:not([style*='display: none'])");
     if (sec) {
-      Array.from(sec.children).forEach(ch => { if (ch.id !== "smart-adhan-box") ch.style.display = "none"; });
+      Array.from(sec.children).forEach(ch => { if (ch.id !== "smart-adhan-box" && ch.id !== "qibla-card-box") ch.style.display = "none"; });
       if (b.parentElement !== sec) sec.prepend(b);
     }
     b.style.display = "block";
