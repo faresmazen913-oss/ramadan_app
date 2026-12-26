@@ -3,7 +3,7 @@
   st.textContent = `.page,.card,nav button{transition:none!important;animation:none!important}.qibla-dial{width:185px;height:185px;border-radius:50%;margin:14px auto;border:3px solid #ffd54f;background:radial-gradient(circle,#063832,#021c19);position:relative;display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px rgba(0,0,0,.5)}.qibla-arrow{font-size:48px;transition:transform .25s ease-out;filter:drop-shadow(0 0 8px #ffd54f)}`;
   document.head.appendChild(st);
 
-  let qDeg = 136; // زاوية القبلة لميت غزال / السنطة / طنطا
+  let qDeg = 136;
   function calcQibla(lat, lon) {
     const mLat = 21.4225 * Math.PI / 180, mLon = 39.8262 * Math.PI / 180;
     const pLat = lat * Math.PI / 180, pLon = lon * Math.PI / 180;
@@ -23,11 +23,11 @@
     }
 
     const adhanBox = document.getElementById("smart-adhan-box");
-    if (adhanBox && adhanBox.parentElement && !document.getElementById("qibla-card-box")) {
+    if (adhanBox && !document.getElementById("qibla-card-box")) {
       const qb = document.createElement("div");
       qb.id = "qibla-card-box";
       qb.className = "card";
-      qb.style.cssText = "margin:10px;border:1.5px solid #ffd54f;text-align:center;";
+      qb.style.cssText = "margin:10px 0;border:1.5px solid #ffd54f;text-align:center;";
       qb.innerHTML = `
         <h3 style="margin:0 0 8px;color:#ffd54f;">🧭 اتجاه القبلة (أوفلاين 100%)</h3>
         <div class="qibla-dial">
@@ -66,4 +66,3 @@
 
   setTimeout(injectFinal, 300);
 })();
-
