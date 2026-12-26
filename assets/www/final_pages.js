@@ -87,7 +87,7 @@
           const firstBtn = active.querySelector("button, .card, .grid-box");
           if (firstBtn) firstBtn.click();
         }
-      }, 40);
+      }, 150);
     }
   }, true);
 })();
