@@ -76,3 +76,5 @@ document.addEventListener("click", function(e) {
     }, 100);
   }
 }, true);
+
+document.head.insertAdjacentHTML("beforeend", "<style>html, body, nav { direction: rtl !important; } nav { flex-direction: row !important; }</style>");
