@@ -142,7 +142,7 @@ window.PRAYER_MISTAKES = [
     if (!b) return;
     const t = b.innerText || "";
     if (t.includes("أخطاء الصلاة")) {
-      setTimeout(renderPrayerMistakesWithVideo, 50);
+      setTimeout(renderPrayerMistakesWithVideo, 280);
     } else if (t.includes("صفة الصلاة") || t.includes("طريقة الوضوء")) {
       const box = document.getElementById("mistakes-video-list");
       if (box) box.style.display = "none";
