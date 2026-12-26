@@ -1,3 +1,4 @@
+document.documentElement.setAttribute("dir","rtl");
 (function(){
   const st = document.createElement("style");
   st.textContent = `
