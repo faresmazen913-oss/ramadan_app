@@ -138,3 +138,26 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", injectPages);
   else injectPages();
 })();
+
+(function(){
+  function cleanHome() {
+    const home = document.getElementById("home");
+    if (!home) return;
+    let passedShare = false;
+    Array.from(home.children).forEach(el => {
+      const txt = el.innerText || "";
+      if (txt.includes("الصلاة القادمة")) {
+        el.style.display = "none";
+      }
+      if (passedShare) {
+        el.style.display = "none";
+      }
+      if (txt.includes("واتساب") || txt.includes("سباق الحسنات")) {
+        passedShare = true;
+      }
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", cleanHome);
+  else cleanHome();
+  setTimeout(cleanHome, 500);
+})();
