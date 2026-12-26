@@ -62,3 +62,10 @@
     document.getElementById = origGet;
   };
 })();
+
+document.addEventListener("click", function(e) {
+  const b = e.target.closest("nav button");
+  if (b && (b.innerText || "").includes("المكتبة")) {
+    setTimeout(openRichProphets, 60);
+  }
+}, true);
