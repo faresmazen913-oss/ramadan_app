@@ -226,7 +226,7 @@ async function getQuranData() {
   return _quranCache;
 }
 
-async function loadQuran() {
+async function _oldLoadQuran() {
   try {
     const surahs = await getQuranData();
     document.getElementById("surah-list").innerHTML = surahs.map(s => `
@@ -240,7 +240,7 @@ async function loadQuran() {
   }
 }
 
-async function readSurah(num, name) {
+async function _oldReadSurah(num, name) {
   const list = document.getElementById("surah-list");
   const surahs = await getQuranData();
   const surah = surahs.find(s => s.number === num);

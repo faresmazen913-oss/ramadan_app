@@ -161,3 +161,61 @@
   else cleanHome();
   setTimeout(cleanHome, 500);
 })();
+
+(function(){
+  function fixHomeLayout() {
+    const home = document.getElementById("home");
+    if (!home) return;
+    Array.from(home.children).forEach(el => {
+      const txt = el.innerText || "";
+      if (txt.includes("الصلاة القادمة")) {
+        el.style.display = "none";
+      }
+      if (txt.includes("خاتمة القرآن") && txt.includes("أخطاء الصلاة")) {
+        el.style.display = "none";
+      }
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fixHomeLayout);
+  else fixHomeLayout();
+  setInterval(fixHomeLayout, 400);
+})();
+
+(function(){
+  const s = document.createElement("style");
+  s.textContent = ``;
+  document.head.appendChild(s);
+})();
+
+(function(){
+  function hideOnly4Cards() {
+    const home = document.getElementById("home");
+    if (!home) return;
+    home.querySelectorAll(".grid-box").forEach(box => {
+      const txt = box.innerText || "";
+      if (txt.includes("30 سنة") || txt.includes("المصحف الشريف") || txt.includes("تلاوات القراء") || txt.includes("تعليم الصلاة")) {
+        box.style.display = "none";
+      }
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hideOnly4Cards);
+  else hideOnly4Cards();
+  setInterval(hideOnly4Cards, 300);
+})();
+
+(function(){
+  const targets = ["30 سنة مهجورة", "المصحف الشريف", "تلاوات القراء", "تعليم الصلاة"];
+  function nuke4() {
+    const home = document.getElementById("home");
+    if (!home) return;
+    home.querySelectorAll("div, button, a").forEach(el => {
+      if (el.id === "home" || el.children.length > 4) return;
+      const t = (el.innerText || "").trim();
+      if (t.length < 60 && targets.some(w => t.includes(w))) {
+        el.style.setProperty("display", "none", "important");
+      }
+    });
+  }
+  nuke4();
+  setInterval(nuke4, 250);
+})();
