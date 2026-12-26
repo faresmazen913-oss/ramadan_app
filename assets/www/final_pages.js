@@ -36,7 +36,7 @@
         </div>
         <p style="margin:6px 0;">زاوية القبلة: <b id="q-deg" style="color:#ffd54f;">${qDeg}°</b> (جنوب شرق)</p>
         <button onclick="refreshQiblaGPS()" style="width:100%;padding:10px;background:#00897b;color:#fff;border:1px solid #ffd54f;border-radius:10px;font-weight:bold;">📍 تحديث الزاوية بـ GPS</button>`;
-      adhanBox.parentElement.appendChild(qb);
+      adhanBox.appendChild(qb);
     }
   }
 
