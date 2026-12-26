@@ -158,3 +158,26 @@ document.addEventListener("click", function(e) {
     setTimeout(renderPrayerMistakesWithVideo, 250);
   }
 }, true);
+
+setInterval(function() {
+  document.querySelectorAll(".card").forEach(function(card, idx) {
+    if (card.dataset.vidAdded) return;
+    const t = card.innerText || "";
+    if (t.includes("الطمأنينة") || t.includes("مسابقة الإمام") || t.includes("الركوع") || t.includes("السجود") || t.includes("الصفوف") || t.includes("الالتفات")) {
+      card.dataset.vidAdded = "1";
+      let anim = "speed";
+      if (t.includes("الركوع")) anim = "ruku";
+      else if (t.includes("السجود")) anim = "sujood_feet";
+      else if (t.includes("الالتفات") || t.includes("البصر")) anim = "gaze";
+      const btn = document.createElement("button");
+      btn.innerHTML = "🎬 فيديو (الخطأ والتصحيح)";
+      btn.style.cssText = "margin-top:8px;width:100%;padding:8px;background:#ffd54f;color:#000;border:none;border-radius:9px;font-weight:900;font-size:14px;cursor:pointer;";
+      btn.onclick = function(e) {
+        e.stopPropagation();
+        const found = window.PRAYER_MISTAKES.findIndex(m => m.animType === anim);
+        openSplitVideo(found !== -1 ? found : 0);
+      };
+      card.appendChild(btn);
+    }
+  });
+}, 500);
