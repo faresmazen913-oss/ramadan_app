@@ -38,9 +38,17 @@ function changePts(amount) {
 function handleAvatarUpload(e) {
   const f = e.target.files[0]; if (!f) return;
   const r = new FileReader();
-  r.onload = async ev => {
-    try { localStorage.setItem("user_avatar", ev.target.result); } catch(_) { alert("الصورة كبيرة جداً"); return; }
-    await syncScore(); renderPointsPage();
+  r.onload = ev => {
+    const img = new Image();
+    img.onload = async () => {
+      const c = document.createElement("canvas");
+      const s = Math.min(1, 280 / Math.max(img.width, img.height));
+      c.width = img.width * s; c.height = img.height * s;
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      localStorage.setItem("user_avatar", c.toDataURL("image/jpeg", 0.75));
+      await syncScore(); renderPointsPage();
+    };
+    img.src = ev.target.result;
   };
   r.readAsDataURL(f);
 }

@@ -128,3 +128,39 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", injectPages);
   else injectPages();
 })();
+
+(function(){
+  window.speakStoryOffline = function(txt) {
+    if (!("speechSynthesis" in window)) { alert("جهازك لا يدعم القراءة الصوتية الأوفلاين"); return; }
+    if (window.speechSynthesis.speaking) { window.speechSynthesis.cancel(); return; }
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = "ar-EG";
+    u.rate = 0.95;
+    window.speechSynthesis.speak(u);
+  };
+
+  setInterval(() => {
+    const pDiv = document.getElementById("prophets") || document.getElementById("stories");
+    if (pDiv && pDiv.style.display !== "none") {
+      pDiv.querySelectorAll("button").forEach(btn => {
+        if ((btn.innerText.includes("استمع") || btn.innerText.includes("صوت")) && !btn.dataset.fixed) {
+          btn.dataset.fixed = "1";
+          btn.onclick = function(e) {
+            e.stopPropagation();
+            const card = btn.closest(".card") || pDiv;
+            speakStoryOffline(card.innerText.replace(btn.innerText, ""));
+          };
+        }
+      });
+    }
+    const rDiv = document.getElementById("reciters");
+    if (rDiv && rDiv.style.display !== "none" && !navigator.onLine && !document.getElementById("offline-reciter-note")) {
+      const note = document.createElement("div");
+      note.id = "offline-reciter-note";
+      note.className = "card";
+      note.style.cssText = "border:1px solid #ffd54f;color:#ffd54f;text-align:center;margin-bottom:10px;";
+      note.innerHTML = "📡 التلاوات الصوتية تحتاج إنترنت • يمكنك قراءة المصحف كاملاً أوفلاين من قسم 📖 المصحف";
+      rDiv.prepend(note);
+    }
+  }, 1000);
+})();

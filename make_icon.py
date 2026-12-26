@@ -1,48 +1,28 @@
-import math
-from PIL import Image, ImageDraw, ImageFilter
+import os, math
+from PIL import Image, ImageDraw
 
-S = 1024
-img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+os.makedirs("assets", exist_ok=True)
+size = 512
+img = Image.new("RGBA", (size, size), (0, 77, 64, 255))
 draw = ImageDraw.Draw(img)
 
-# خلفية زمردية ملكية متدرجة
-for y in range(S):
-    r = int(3 + (y / S) * 10)
-    g = int(42 + (y / S) * 45)
-    b = int(38 + (y / S) * 40)
-    draw.line([(0, y), (S, y)], fill=(r, g, b, 255))
+cx, cy = size // 2, size // 2
+for r in range(240, 0, -4):
+    g = int(77 + (240 - r) * 0.25)
+    b = int(64 + (240 - r) * 0.2)
+    draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(0, min(g, 160), min(b, 140), 255))
 
-# هالة ضوئية ذهبية في المنتصف
-glow = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-gdraw = ImageDraw.Draw(glow)
-gdraw.ellipse((212, 212, 812, 812), fill=(255, 213, 79, 55))
-glow = glow.filter(ImageFilter.GaussianBlur(70))
-img = Image.alpha_composite(img, glow)
-draw = ImageDraw.Draw(img)
+draw.ellipse((cx - 210, cy - 210, cx + 210, cy + 210), outline=(255, 213, 79, 255), width=12)
+draw.ellipse((cx - 110, cy - 110, cx + 110, cy + 110), fill=(255, 213, 79, 255))
+draw.ellipse((cx - 70, cy - 130, cx + 130, cy + 70), fill=(0, 95, 80, 255))
 
-# نجمة إسلامية ثمانية هندسية (ربع الحزب) ذهبية
-cx, cy = S // 2, S // 2
-for angle_deg in:
+pts = []
+for i in range(10):
+    angle_deg = i * 36 - 90
     rad = math.radians(angle_deg)
-    r_box = 285
-    pts = []
-    for dx, dy in [(-r_box, -r_box), (r_box, -r_box), (r_box, r_box), (-r_box, r_box)]:
-        nx = cx + dx * math.cos(rad) - dy * math.sin(rad)
-        ny = cy + dx * math.sin(rad) + dy * math.cos(rad)
-        pts.append((nx, ny))
-    draw.polygon(pts, outline=(255, 213, 79, 255), width=18)
+    dist = 42 if i % 2 == 0 else 18
+    pts.append((cx + 55 + dist * math.cos(rad), cy - 35 + dist * math.sin(rad)))
+draw.polygon(pts, fill=(255, 213, 79, 255))
 
-# قبة المسجد والهلال الذهبي في المنتصف
-draw.pieslice((372, 370, 652, 620), 180, 360, fill=(255, 213, 79, 255))
-draw.rectangle((372, 495, 652, 560), fill=(212, 175, 55, 255))
-# هلال فوق القبة
-draw.ellipse((482, 285, 542, 345), fill=(255, 235, 130, 255))
-draw.ellipse((495, 280, 550, 335), fill=(6, 58, 53, 255))
-# مصحف مفتوح في القاعدة
-draw.polygon([(380, 580), (512, 605), (512, 665), (380, 640)], fill=(255, 248, 225, 255), outline=(212, 175, 55, 255))
-draw.polygon([(644, 580), (512, 605), (512, 665), (644, 640)], fill=(255, 248, 225, 255), outline=(212, 175, 55, 255))
-
-import os
-os.makedirs("assets/icon", exist_ok=True)
-img.save("assets/icon/app_icon.png")
-print("ROYAL_OCTAGRAM_ICON_CREATED")
+img.save("assets/icon.png")
+print("Icon generated successfully")
