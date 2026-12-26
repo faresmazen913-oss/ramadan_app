@@ -217,27 +217,34 @@ function go(id, btn) { document.getElementById("back-btn").style.display = (id =
   }
 }
 
+let _quranCache = null;
+async function getQuranData() {
+  if (_quranCache) return _quranCache;
+  const res = await fetch("quran.json");
+  const json = await res.json();
+  _quranCache = json.data.surahs;
+  return _quranCache;
+}
+
 async function loadQuran() {
   try {
-    const res = await fetch("https://api.alquran.cloud/v1/surah");
-    const data = await res.json();
-    document.getElementById("surah-list").innerHTML = data.data.map(s => `
+    const surahs = await getQuranData();
+    document.getElementById("surah-list").innerHTML = surahs.map(s => `
       <div class="card" onclick="readSurah(${s.number}, '${s.name}')" style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;">
-        <div><b>${s.number}. ${s.name}</b><small>عدد الآيات: ${s.numberOfAyahs}</small></div>
+        <div><b>${s.number}. ${s.name}</b><small>عدد الآيات: ${s.ayahs.length}</small></div>
         <span>📖</span>
       </div>
     `).join("");
   } catch (_) {
-    document.getElementById("surah-list").innerHTML = "<div class=card>تأكد من الإنترنت لتحميل السور</div>";
+    document.getElementById("surah-list").innerHTML = "<div class=card>خطأ في قراءة المصحف المحلي</div>";
   }
 }
 
 async function readSurah(num, name) {
   const list = document.getElementById("surah-list");
-  list.innerHTML = `<div class="card"><b>جاري تحميل ${name}...</b></div>`;
-  const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}`);
-  const data = await res.json();
-  const ayahs = data.data.ayahs.map(a => `${a.text} <b>﴿${a.numberInSurah}﴾</b>`).join(" ");
+  const surahs = await getQuranData();
+  const surah = surahs.find(s => s.number === num);
+  const ayahs = surah.ayahs.map(a => `${a.text} <b>﴿${a.numberInSurah}﴾</b>`).join(" ");
   list.innerHTML = `
     <button onclick="loadQuran()" style="background:#004d40; color:white; border:none; padding:10px 16px; border-radius:10px; margin-bottom:12px; font-weight:bold;">➡️ رجوع للسور</button>
     <div class="card" style="font-size:21px; line-height:2.1; text-align:justify;">

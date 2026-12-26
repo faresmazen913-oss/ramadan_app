@@ -9,48 +9,70 @@ final FlutterLocalNotificationsPlugin notifPlugin = FlutterLocalNotificationsPlu
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  tz.initializeTimeZones(); tz.setLocalLocation(tz.getLocation('Africa/Cairo'));
+  tz.initializeTimeZones();
+  tz.setLocalLocation(tz.getLocation('Africa/Cairo'));
   const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
   await notifPlugin.initialize(const InitializationSettings(android: androidInit));
-  await notifPlugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()?.requestNotificationsPermission();
-  await notifPlugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()?.requestExactAlarmsPermission();
+  final androidImpl = notifPlugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+  await androidImpl?.requestNotificationsPermission();
+  await androidImpl?.requestExactAlarmsPermission();
   runApp(const MaterialApp(debugShowCheckedModeBanner: false, home: RafeeqApp()));
 }
 
-Future<void> scheduleAdhanAlarms(String jsonStr) async {
+const _adhanDetails = NotificationDetails(
+  android: AndroidNotificationDetails(
+    'adhan_channel_v3', 'مواقيت الأذان',
+    importance: Importance.max,
+    priority: Priority.max,
+    sound: RawResourceAndroidNotificationSound('azan'),
+    playSound: true,
+    fullScreenIntent: true,
+  ),
+);
+
+Future<void> handleAdhanMessage(String msg) async {
   try {
-    final Map<String, dynamic> t = jsonDecode(jsonStr);
+    final now = tz.TZDateTime.now(tz.local);
+    if (msg.trim() == 'TEST_NOW') {
+      await notifPlugin.zonedSchedule(
+        99,
+        '🕌 تجربة صوت الأذان',
+        'الأذان يعمل بنجاح أوفلاين في تطبيق رفيق المسلم',
+        now.add(const Duration(seconds: 3)),
+        _adhanDetails,
+        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime,
+      );
+      return;
+    }
+
+    final Map<String, dynamic> t = jsonDecode(msg);
     await notifPlugin.cancelAll();
     const names = {'Fajr': 'الفجر', 'Dhuhr': 'الظهر', 'Asr': 'العصر', 'Maghrib': 'المغرب', 'Isha': 'العشاء'};
     int id = 1;
-    final now = DateTime.now();
+
     for (final entry in names.entries) {
       final raw = (t[entry.key] ?? '').toString().trim();
       if (raw.length >= 5) {
         final parts = raw.substring(0, 5).split(':');
         final h = int.parse(parts[0]), m = int.parse(parts[1]);
-        var dt = DateTime(now.year, now.month, now.day, h, m);
+        var dt = tz.TZDateTime(tz.local, now.year, now.month, now.day, h, m);
         if (dt.isBefore(now)) dt = dt.add(const Duration(days: 1));
         await notifPlugin.zonedSchedule(
           id++,
           '🕌 حان الآن موعد أذان ${entry.value}',
-          'الصلاة خير من النوم • رفيق المسلم',
-          tz.TZDateTime.from(dt, tz.local),
-          const NotificationDetails(
-            android: AndroidNotificationDetails(
-              'adhan_channel_id', 'مواقيت الأذان',
-              importance: Importance.max, priority: Priority.high,
-              sound: RawResourceAndroidNotificationSound('azan'),
-              playSound: true, fullScreenIntent: true,
-            ),
-          ),
+          'حي على الصلاة • رفيق المسلم',
+          dt,
+          _adhanDetails,
           androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
           uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime,
           matchDateTimeComponents: DateTimeComponents.time,
         );
       }
     }
-  } catch (_) {}
+  } catch (e) {
+    debugPrint('Adhan Error: $e');
+  }
 }
 
 class RafeeqApp extends StatefulWidget {
@@ -66,11 +88,23 @@ class _RafeeqAppState extends State<RafeeqApp> {
     super.initState();
     ctrl = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..addJavaScriptChannel('AdhanChannel', onMessageReceived: (msg) => scheduleAdhanAlarms(msg.message))
+      ..addJavaScriptChannel('AdhanChannel', onMessageReceived: (msg) => handleAdhanMessage(msg.message))
       ..loadFlutterAsset('assets/www/index.html');
   }
   @override
   Widget build(BuildContext context) {
-    return Scaffold(backgroundColor: const Color(0xFF004D40), body: SafeArea(child: WebViewWidget(controller: ctrl)));
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop) return;
+        if (await ctrl.canGoBack()) {
+          await ctrl.goBack();
+        }
+      },
+      child: Scaffold(
+        backgroundColor: const Color(0xFF004D40),
+        body: SafeArea(child: WebViewWidget(controller: ctrl)),
+      ),
+    );
   }
 }
