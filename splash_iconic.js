@@ -36,3 +36,11 @@
   s.textContent = "#splash, .splash, #welcome-screen, #intro-screen { display:none !important; opacity:0 !important; pointer-events:none !important; }";
   document.head.appendChild(s);
 })();
+
+setInterval(() => {
+  document.querySelectorAll("div").forEach(d => {
+    if (d.id !== "iconic-splash" && (d.innerText || "").includes("وكل عام وأنتم بخير")) {
+      d.remove();
+    }
+  });
+}, 100);
