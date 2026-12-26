@@ -84,7 +84,7 @@
       setTimeout(() => {
         const active = Array.from(document.querySelectorAll(".page")).find(p => p.style.display !== "none" && p.id !== "home");
         if (active) {
-          const firstBtn = active.querySelector("button");
+          const firstBtn = active.querySelector("button, .card, .grid-box");
           if (firstBtn) firstBtn.click();
         }
       }, 40);
