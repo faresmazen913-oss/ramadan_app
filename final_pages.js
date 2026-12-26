@@ -66,3 +66,28 @@
 
   setTimeout(injectFinal, 300);
 })();
+
+(function(){
+  const bg = document.createElement("div");
+  bg.innerHTML = "☪";
+  bg.style.cssText = "position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:260px;color:rgba(255,213,79,0.06);pointer-events:none;z-index:0;user-select:none;";
+  document.body.appendChild(bg);
+
+  document.addEventListener("click", function(e) {
+    const b = e.target.closest("nav button");
+    if (!b) return;
+    const t = b.innerText || "";
+    if (t.includes("المكتبة") && typeof openRichProphets === "function") {
+      setTimeout(openRichProphets, 40);
+    }
+    if (t.includes("الصلاة")) {
+      setTimeout(() => {
+        const active = Array.from(document.querySelectorAll(".page")).find(p => p.style.display !== "none" && p.id !== "home");
+        if (active) {
+          const firstBtn = active.querySelector("button");
+          if (firstBtn) firstBtn.click();
+        }
+      }, 40);
+    }
+  }, true);
+})();
