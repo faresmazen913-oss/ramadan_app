@@ -130,7 +130,7 @@ setInterval(() => {
       azanAudio.play().catch(() => {});
     }
   });
-}, 1000);
+}, 5000);
 
 window.addEventListener("DOMContentLoaded", () => loadCity(localStorage.getItem("saved_city_lbl") || "مصر - طنطا"));
 if (document.readyState !== "loading") loadCity(localStorage.getItem("saved_city_lbl") || "مصر - طنطا");

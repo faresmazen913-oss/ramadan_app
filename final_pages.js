@@ -6,3 +6,9 @@ document.addEventListener("click", function(e) {
   }
 }, true);
 if (typeof loadReciters === "function") setTimeout(loadReciters, 400);
+
+(function(){
+  const fastCss = document.createElement("style");
+  fastCss.textContent = ".page, .card, nav button { transition: none !important; animation: none !important; }";
+  document.head.appendChild(fastCss);
+})();
