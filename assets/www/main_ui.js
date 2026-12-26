@@ -23,7 +23,6 @@
 
   setTimeout(() => {
     sp.style.background = "linear-gradient(135deg,#004d40,#00695c,#002b24)";
-    sp.innerHTML = `<div style="animation:fadeZoom 1s ease forwards;"><div style="font-size:55px;margin-bottom:10px;">🕌✨</div><h2 style="color:#ffd54f;font-size:26px;font-weight:900;margin:0 0 8px;">رمضان كريم</h2><p style="color:#fff;font-size:19px;font-weight:bold;margin:0;">وكل عام وأنتم بخير 🌙</p></div>`;
   }, 2200);
 
   setTimeout(() => { sp.style.opacity = "0"; setTimeout(() => sp.remove(), 700); }, 4400);
@@ -69,7 +68,6 @@
         if (diff > 0) {
           const d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
           cd.innerText = `🌙 متبقي: ${d} يوم • ${h} س • ${m} د • ${s} ث`;
-        } else cd.innerText = "🌙 رمضان كريم • كل عام وأنتم بخير";
       }
     }, 1000);
   }

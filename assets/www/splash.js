@@ -27,8 +27,6 @@
     sp.innerHTML = `
       <div style="animation:fadeZoomIn 1.2s ease forwards;">
         <div style="font-size:58px;margin-bottom:10px;">🕌✨</div>
-        <h2 style="color:#ffd54f;font-size:26px;font-weight:900;margin:0 0 8px;">رمضان كريم</h2>
-        <p style="color:#ffffff;font-size:20px;font-weight:bold;margin:0;">وكل عام وأنتم بخير 🌙</p>
       </div>
     `;
   }, 2400);
