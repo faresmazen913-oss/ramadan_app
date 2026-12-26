@@ -28,5 +28,11 @@
   setTimeout(() => {
     sp.classList.add("hide");
     setTimeout(() => sp.remove(), 650);
-  }, 2100);
+  }, 2800);
+})();
+
+(function(){
+  const s = document.createElement("style");
+  s.textContent = "#splash, .splash, #welcome-screen, #intro-screen { display:none !important; opacity:0 !important; pointer-events:none !important; }";
+  document.head.appendChild(s);
 })();
