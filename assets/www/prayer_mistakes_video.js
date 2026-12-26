@@ -109,7 +109,6 @@ window.PRAYER_MISTAKES = [
     Array.from(parent.children).forEach(ch => { if (ch.classList.contains("card")) ch.style.display = "none"; });
     const wrap = document.createElement("div");
     wrap.id = "all-12-mistakes-box";
-cat << 'EOF' >> ~/ramadan_app/assets/www/prayer_mistakes_video.js
     wrap.innerHTML = window.PRAYER_MISTAKES.map((m, i) => `<div class="card" style="border:1.5px solid #ffd54f;margin-bottom:10px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;"><b style="color:#ffd54f;font-size:16px;">${m.title}</b><button onclick="openSplitVideo(${i})" style="flex-shrink:0;padding:6px 12px;background:#ffd54f;color:#000;border:none;border-radius:9px;font-weight:900;font-size:13px;cursor:pointer;">🎬 فيديو</button></div><p style="font-size:14px;color:#ef9a9a;margin:4px 0;">❌ ${m.wrongDesc}</p><p style="font-size:14px;color:#a5d6a7;margin:4px 0;">✅ ${m.rightDesc}</p></div>`).join("");
     parent.appendChild(wrap);
   }
